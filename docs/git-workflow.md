@@ -65,8 +65,9 @@ Rewrite the README in British English to reflect the project's current state:
 
 ## 6. Remotes
 
-- `origin` is the main repository and the source of truth.
-- `upstream` refers to the original team repository and is kept for historical reference only; do not push to it.
+- `origin` is the only configured remote and the source of truth.
+- The original team repository is no longer configured locally; its history remains preserved on GitHub for reference only.
+- Do not push to the original team repository.
 - Only rewrite published history (for example with `git commit --amend`) when necessary, and always push with `git push --force-with-lease`.
 - For deployment, `main` is published through GitHub Pages.
 
