@@ -30,3 +30,7 @@ This project is currently a simulation of a real solution. All the logic — aut
 - **Interactivity**: JavaScript ES2021+;
 - **Version Control**: Git 2.54.0;
 - **Deployment**: GitHub Pages.
+
+## Documentation
+
+- [Git and GitHub workflow](docs/git-workflow.md)
