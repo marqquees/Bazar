@@ -573,10 +573,10 @@ h1 {
 
 
 
-/* título principal */
+/* Componente hero: estilos scope ao próprio bloco, sem classes de uso único. */
 
-.hero-title {
-    font-family: "Press Start 2P", "Courier New", monospace;
+.hero h1 {
+    font-family: var(--font-pixel);
     font-size: 18px;
     line-height: 1.6;
     text-transform: uppercase;
@@ -586,37 +586,31 @@ h1 {
 }
 
 @media (min-width: 768px) {
-    .hero-title {
+    .hero h1 {
         font-size: 24px;
     }
 }
 
-/* destaque amarelo */
-
-.hero-hl-yellow {
+.hero .highlight {
     background-color: var(--c10);
     padding: 0 4px;
 }
 
-/* texto */
-
-.hero-lead {
-    font-family: "VT323", "Courier New", monospace;
+.hero .lead {
+    font-family: var(--font-body);
     font-size: 24px;
     line-height: 1.3;
     color: var(--c1);
     max-width: 58ch;
 }
 
-
-
-.hero-modes {
-    font-family: "VT323", "Courier New", monospace;
+.hero .modes {
+    font-family: var(--font-body);
     font-size: 21px;
     line-height: 1.3;
 }
 
-.hero-modes .bi {
+.hero .modes .bi {
     font-size: 18px;
     flex-shrink: 0;
 }
