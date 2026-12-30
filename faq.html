@@ -69,7 +69,7 @@
         <!-- Botões FAQ -->
             <div class="row g-4 g-lg-5">
         <section class="col-12 col-lg-8" aria-label="Perguntas frequentes">
-            <ul class="nav nav-pills nav-px flex-wrap gap-3 mb-5" id="faq-tabs" role="tablist">
+            <ul class="nav nav-pills nav-px flex-wrap gap-3 mb-5" role="tablist">
 
                 <li class="nav-item" role="presentation">
                     <button class="nav-link d-flex align-items-center gap-2 active"
@@ -135,7 +135,7 @@
      role="tabpanel"
      aria-labelledby="tab-comprar">
 
-    <div class="accordion accordion-px" id="acc-comprar">
+    <div class="accordion accordion-px">
 
         <!-- FAQ 1 -->
 
@@ -254,7 +254,7 @@
      role="tabpanel"
      aria-labelledby="tab-vender">
 
-    <div class="accordion accordion-px" id="acc-vender">
+    <div class="accordion accordion-px">
 
         <div class="accordion-item mb-4">
 
@@ -366,7 +366,7 @@
              role="tabpanel"
              aria-labelledby="tab-conta">
 
-            <div class="accordion accordion-px" id="acc-conta">
+            <div class="accordion accordion-px">
 
                 <div class="accordion-item mb-4">
 
@@ -538,7 +538,7 @@
     </aside>
 
     <!-- ===== (DAYANE) modal do checkout ===== -->
-    <div class="modal fade modal-px" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo" aria-hidden="true">
+    <div class="modal fade" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <form id="form-checkout" class="modal-content catalogo" novalidate>
                 <div class="modal-header justify-content-between gap-3 p-3">
@@ -613,7 +613,7 @@
                         <i class="bi bi-star-fill fs-4 text-pink"></i>
                     </div>
                     <p class="lead mb-4">A sua compra foi concluída com sucesso!</p>
-                    <div class="lc-board text-start p-3 mb-4">
+                    <div class="text-start p-3 mb-4">
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Itens recolhidos</span><span id="lc-itens" class="lc-value"></span></div>
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Total</span><span id="lc-total" class="lc-value"></span></div>
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Bónus</span><span class="lc-value">+50 XP</span></div>

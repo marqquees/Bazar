@@ -96,12 +96,6 @@ h1 {
     padding: 3px 9px;
 }
 
-.form-px {
-    border: 3px solid #000000;
-    border-radius: 0;
-}
-
-
 /* bordas pixel com contorno preto e sombra em degrau */
 /* as 4 primeiras sombras sao o contorno (esquerda, direita, cima, baixo); o último é a sombra degrau */
 .btn-px, .btn-px:hover, .btn-px:focus-visible {
@@ -375,11 +369,8 @@ h1 {
 .catalogo .product-img { filter: drop-shadow(4px 4px 10px #000000); }
 /* cores de fundo dos cartoes e do carrinho */
 .catalogo .art-yellow { background-color: #ffec27; color: #ffa300; }
-.catalogo .art-blue   { background-color: #29adff; color: #fff1e8; }
 .catalogo .art-pink   { background-color: #ff77a8; color: #fff1e8; }
 .catalogo .art-green  { background-color: #00e436; color: #008751; }
-.catalogo .art-orange { background-color: #ffa300; color: #ffec27; }
-.catalogo .art-lilac  { background-color: #83769c; color: #ffccaa; }
 .catalogo .art-peach  { background-color: #ffccaa; color: #ff004d; }
 .catalogo .art-gray   { background-color: #5f574f; color: #fff1e8; }
 
@@ -569,25 +560,6 @@ h1 {
 
 
 
-/* etiqueta superior */
-
-.hero-tag {
-    display: inline-block;
-    background-color: #ff004d;
-    color: #fff1e8;
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 8px;
-    line-height: 1.6;
-    text-transform: uppercase;
-    padding: 6px 8px;
-    box-shadow:
-        -2px 0 0 0 #000000,
-        2px 0 0 0 #000000,
-        0 -2px 0 0 #000000,
-        0 2px 0 0 #000000,
-        2px 2px 0 0 #000000;
-}
-
 /* título principal */
 
 .hero-title {
@@ -634,20 +606,6 @@ h1 {
 .hero-modes .bi {
     font-size: 18px;
     flex-shrink: 0;
-}
-
-/* cores auxiliares */
-
-.text-pink {
-    color: #ff77a8;
-}
-
-.text-blue {
-    color: #29adff;
-}
-
-.text-green {
-    color: #00e436;
 }
 
 /* ==================== SOBRE (IGOR) ==================== */
@@ -705,7 +663,6 @@ h1 {
     font-size: 40px;
 }
 
-.tile-yellow { color: #ffec27; }
 .tile-blue   { color: #29adff; }
 .tile-green  { color: #00e436; }
 .tile-pink   { color: #ff77a8; }
@@ -743,18 +700,6 @@ h1 {
         0 -4px 0 0 #000000,
         0 4px 0 0 #000000,
         8px 8px 0 0 #000000;
-}
-
-.avatar-red {
-    background-color: #ff004d;
-}
-
-.avatar-blue {
-    background-color: #29adff;
-}
-
-.avatar-green {
-    background-color: #00e436;
 }
 
 .avatar-lilac {
@@ -1064,26 +1009,6 @@ h1 {
     min-width: 180px;
 }
 
-/* Ícones das perguntas */
-
-.text-red {
-    color: #ff004d;
-}
-
-/* Barras coloridas */
-
-.bar-blue {
-    background-color: #29adff;
-    color: #000000;
-}
-
-.bar-red {
-    background-color: #ff004d;
-    color: #fff1e8;
-}
-
-
-
 /* ======================= Help Desk ====================== */
 
 .faq-helpdesk {
@@ -1163,7 +1088,7 @@ h1 {
     border: 2px solid #000000;
     box-shadow: 2px 2px 0px #000000;
     border-radius: 4px;
-    trasition: transform 0.15s ease;
+    transition: transform 0.15s ease;
 }
 
 .btn-pixel:hover {
@@ -1173,26 +1098,9 @@ h1 {
     box-shadow: 3px 3px 0px #000000;
 }
 
-/* Classe de texto compacto */
-.extra-small {
-    font-size: 0.75rem;
-    line-height: 1.2;
-}
-
 /* ==========================================================================
    2. BOTÃO FLUTUANTE & MODAL DO FORMULÁRIO DE CONTACTO
    ========================================================================== */
-
-/* Sombras quadradas estilo retro para a caixa do modal */
-.shadow-pixel {
-    box-shadow: 6px 6px 0px #1a1a1a !important;
-}
-
-/* Efeito de hover no botão de enviar */
-.shadow-pixel-btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0px #1a1a1a;
-}
 
 /* botao do envelope colado a direita */
 /* a sombra em degrau vai para a esquerda para nao ficar fora do ecra */
@@ -1427,11 +1335,6 @@ body.modal-open {
     color: var(--c9);
 }
 
-:where(.pagina-cliente main) .art-blue {
-    background: var(--c12);
-    color: var(--c7);
-}
-
 :where(.pagina-cliente main) .art-pink {
     background: var(--c14);
     color: var(--c7);
@@ -1442,39 +1345,7 @@ body.modal-open {
     color: var(--c3);
 }
 
-:where(.pagina-cliente main) .art-orange {
-    background: var(--c9);
-    color: var(--c10);
-}
-
 :where(.pagina-cliente main) .art-gray {
-    background: var(--c5);
-    color: var(--c7);
-}
-
-/* Mesmas cores, com mais especificidade, para garantirem prioridade sobre
-   ".px-thumb" mesmo que outra folha de estilos mude a ordem. */
-:where(.pagina-cliente main) .px-thumb.art-yellow {
-    background: var(--c10);
-    color: var(--c9);
-}
-
-:where(.pagina-cliente main) .px-thumb.art-pink {
-    background: var(--c14);
-    color: var(--c7);
-}
-
-:where(.pagina-cliente main) .px-thumb.art-green {
-    background: var(--c11);
-    color: var(--c3);
-}
-
-:where(.pagina-cliente main) .px-thumb.art-blue {
-    background: var(--c12);
-    color: var(--c7);
-}
-
-:where(.pagina-cliente main) .px-thumb.art-gray {
     background: var(--c5);
     color: var(--c7);
 }

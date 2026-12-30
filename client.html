@@ -121,15 +121,15 @@
 
                         <div class="row row-cols-3 g-3 text-center">
                             <div class="col">
-                                <p class="font-pixel ficha-valor text-red mb-1" id="profileSales">0</p>
+                                <p class="font-pixel profile-value text-red mb-1" id="profileSales">0</p>
                                 <p class="text-mini mb-0">Venda(s)</p>
                             </div>
                             <div class="col">
-                                <p class="font-pixel ficha-valor text-red mb-1" id="profilePurchases">0</p>
+                                <p class="font-pixel profile-value text-red mb-1" id="profilePurchases">0</p>
                                 <p class="text-mini mb-0">Compra(s)</p>
                             </div>
                             <div class="col">
-                                <p class="font-pixel ficha-valor text-red mb-1">4,9</p>
+                                <p class="font-pixel profile-value text-red mb-1">4,9</p>
                                 <p class="text-mini mb-0">Nota</p>
                             </div>
                         </div>
@@ -505,7 +505,7 @@
     </aside>
 
     <!-- ===== (DAYANE) modal do checkout ===== -->
-    <div class="modal fade modal-px" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo"
+    <div class="modal fade" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <form id="form-checkout" class="modal-content catalogo" novalidate>
@@ -593,7 +593,7 @@
                         <i class="bi bi-star-fill fs-4 text-pink"></i>
                     </div>
                     <p class="lead mb-4">A sua compra foi concluída com sucesso!</p>
-                    <div class="lc-board text-start p-3 mb-4">
+                    <div class="text-start p-3 mb-4">
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Itens
                                 recolhidos</span><span id="lc-itens" class="lc-value"></span></div>
                         <div class="px-row d-flex justify-content-between align-items-center py-2">

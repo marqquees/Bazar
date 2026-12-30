@@ -62,7 +62,7 @@
         </header>
 
         <!-- busca e botoes de categoria -->
-        <section id="pesquisa" class="mb-4" aria-label="Pesquisar produtos">
+        <section class="mb-4" aria-label="Pesquisar produtos">
             <form id="form-busca" class="d-flex flex-column flex-sm-row gap-3 mb-4" role="search">
                 <label class="visually-hidden" for="busca">Pesquisar</label>
                 <input class="form-control form-control-lg" id="busca" type="search" autocomplete="off" placeholder="Procurar livros, brinquedos, mochilas...">
@@ -164,7 +164,7 @@
             </aside>
 
             <!-- CARTOES DOS PRODUTOS -->
-            <section id="produtos" class="col-12 col-lg-9" aria-labelledby="produtos-titulo">
+            <section class="col-12 col-lg-9" aria-labelledby="produtos-titulo">
                 <h2 id="produtos-titulo" class="visually-hidden">Produtos</h2>
 
                 <!-- F1 o script.js cria os cartoes aqui -->
@@ -215,7 +215,7 @@
     </aside>
 
     <!-- ===== (DAYANE) modal do checkout ===== -->
-    <div class="modal fade modal-px" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo" aria-hidden="true">
+    <div class="modal fade" id="checkout" tabindex="-1" role="dialog" aria-labelledby="checkout-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <form id="form-checkout" class="modal-content catalogo" novalidate>
                 <div class="modal-header justify-content-between gap-3 p-3">
@@ -290,7 +290,7 @@
                         <i class="bi bi-star-fill fs-4 text-pink"></i>
                     </div>
                     <p class="lead mb-4">A sua compra foi concluída com sucesso!</p>
-                    <div class="lc-board text-start p-3 mb-4">
+                    <div class="text-start p-3 mb-4">
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Itens recolhidos</span><span id="lc-itens" class="lc-value"></span></div>
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Total</span><span id="lc-total" class="lc-value"></span></div>
                         <div class="px-row d-flex justify-content-between align-items-center py-2"><span>Bónus</span><span class="lc-value">+50 XP</span></div>
