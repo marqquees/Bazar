@@ -793,3 +793,9 @@ if (grelhaDestaques) {
 // javascript do igor aqui
 // xx==xx==xx==xx==xx== (IGOR) xx==xx==xx==xx==xx==
 
+// ----- ano atual no rodape -----
+const anoAtual = document.getElementById("ano-atual");
+if (anoAtual) {
+    anoAtual.textContent = String(new Date().getFullYear());
+}
+

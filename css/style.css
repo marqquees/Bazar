@@ -381,6 +381,7 @@ h1 {
 .catalogo .art-orange { background-color: #ffa300; color: #ffec27; }
 .catalogo .art-lilac  { background-color: #83769c; color: #ffccaa; }
 .catalogo .art-peach  { background-color: #ffccaa; color: #ff004d; }
+.catalogo .art-gray   { background-color: #5f574f; color: #fff1e8; }
 
 /* etiquetas de categoria e novidade */
 .catalogo .px-badge {
@@ -1446,6 +1447,11 @@ body.modal-open {
     color: var(--c10);
 }
 
+:where(.pagina-cliente main) .art-gray {
+    background: var(--c5);
+    color: var(--c7);
+}
+
 /* Mesmas cores, com mais especificidade, para garantirem prioridade sobre
    ".px-thumb" mesmo que outra folha de estilos mude a ordem. */
 :where(.pagina-cliente main) .px-thumb.art-yellow {
@@ -1465,6 +1471,11 @@ body.modal-open {
 
 :where(.pagina-cliente main) .px-thumb.art-blue {
     background: var(--c12);
+    color: var(--c7);
+}
+
+:where(.pagina-cliente main) .px-thumb.art-gray {
+    background: var(--c5);
     color: var(--c7);
 }
 
