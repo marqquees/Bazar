@@ -25,6 +25,11 @@
 }
 
 /* ===== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
+/* Contentores de partials partilhados (js/layout.js) não alteram o layout. */
+[data-layout] {
+    display: contents;
+}
+
 /* barra de scroll sempre visivel, assim as paginas curtas e as longas
    tem a mesma largura e o site não "salta" ao mudar de pagina */
 html {
