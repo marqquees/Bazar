@@ -59,13 +59,13 @@ function ligarFormContacto(form, sucesso) {
 }
 
 // formulario do modal (todas as paginas)
-const formContacto = document.getElementById("formContacto");
+const formContacto = document.querySelector(".contact-form");
 if (formContacto) {
     const sucessoModal = document.getElementById("mensagemSucesso");
     ligarFormContacto(formContacto, sucessoModal);
 
     // ao fechar o modal esconde a mensagem de sucesso
-    document.getElementById("modalContacto").addEventListener("hidden.bs.modal", function () {
+    document.getElementById("contactModal").addEventListener("hidden.bs.modal", function () {
         sucessoModal.classList.add("d-none");
     });
 }

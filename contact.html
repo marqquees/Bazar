@@ -353,12 +353,12 @@
     </button>
 
     <!-- 2. JANELA MODAL -->
-    <div class="modal fade" id="modalContacto" tabindex="-1" aria-labelledby="modalContactoLabel" aria-hidden="true">
+    <div class="modal fade contact-modal" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-3 border-dark shadow-lg">
                 
                 <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title fw-bold" id="modalContactoLabel">
+                    <h5 class="modal-title fw-bold" id="contactModalLabel">
                         <i class="bi bi-envelope-heart text-warning me-2"></i>Contacto
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
@@ -368,7 +368,7 @@
 
                     <!-- O FORMULÁRIO FICA DENTRO DO MODAL -->
 
-                    <form id="formContacto" class="needs-validation" novalidate>
+                    <form class="contact-form needs-validation" novalidate>
                         
                         <div class="mb-3">
                             <label for="nome" class="form-label fw-bold">Nome completo</label>
