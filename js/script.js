@@ -3,7 +3,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     
     // Seleciona o botão pelo ID
-    const btnTopo = document.getElementById("btnTopo");
+    const btnTopo = document.getElementById("back-to-top");
 
     if (btnTopo) {
         // Quando o utilizador clica no botão:
@@ -61,7 +61,7 @@ function ligarFormContacto(form, sucesso) {
 // formulario do modal (todas as paginas)
 const formContacto = document.querySelector(".contact-form");
 if (formContacto) {
-    const sucessoModal = document.getElementById("mensagemSucesso");
+    const sucessoModal = document.getElementById("contact-success");
     ligarFormContacto(formContacto, sucessoModal);
 
     // ao fechar o modal esconde a mensagem de sucesso
@@ -71,15 +71,15 @@ if (formContacto) {
 }
 
 // formulario da pagina contato
-const formContactoPagina = document.getElementById("formContactoPage");
+const formContactoPagina = document.getElementById("page-contact-form");
 if (formContactoPagina) {
-    ligarFormContacto(formContactoPagina, document.getElementById("sucessoContactoPage"));
+    ligarFormContacto(formContactoPagina, document.getElementById("page-contact-success"));
 }
 // xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx==
 
 
 // ==================== (DAYANE) ===================
-// ----- lista de produtos do catalogo -----
+// ----- lista de produtos do catalogue -----
 //   id         serve para o carrinho de compras
 //   nome       nome do produto
 //   categoria  "livro", "brinquedo" ou "utilidade"
@@ -130,6 +130,7 @@ function euros(valor) {
 
 // ----- textos da categoria e estado 
 const nomeCategoria = { livro: "Livro", brinquedo: "Brinquedo", utilidade: "Utilidade" };
+const badgeCategoria = { livro: "badge-book", brinquedo: "badge-toy", utilidade: "badge-utility" };
 const nomeEstado = { 3: "Como novo", 2: "Bom estado", 1: "Usado" };
 
 // ----- cria um elemento com classes e texto numa só linha 
@@ -178,7 +179,7 @@ function criarCartao(produto) {
     const arte = criarElemento("div", "product-art d-flex align-items-center justify-content-center");
     arte.classList.add("art-" + produto.arte);
     if (produto.novidade) {
-        arte.append(criarElemento("span", "px-badge badge-novo position-absolute top-0 start-0 m-3", "Novidade"));
+        arte.append(criarElemento("span", "px-badge badge-new position-absolute top-0 start-0 m-3", "Novidade"));
     }
     arte.append(imagem);
 
@@ -187,7 +188,7 @@ function criarCartao(produto) {
 
     // --- etiqueta da categoria e estrelas ---
     const etiqueta = criarElemento("span", "px-badge", nomeCategoria[produto.categoria]);
-    etiqueta.classList.add("badge-" + produto.categoria);
+    etiqueta.classList.add(badgeCategoria[produto.categoria]);
 
     const topo = criarElemento("div", "d-flex justify-content-between align-items-center gap-2");
     topo.append(etiqueta, criarEstrelas(produto.estado));
@@ -215,7 +216,7 @@ function criarCartao(produto) {
     botao.type = "button";
     botao.dataset.id = produto.id;
     if (carrinho.includes(produto.id)) {
-        botao.classList.add("no-carrinho");
+        botao.classList.add("no-cart");
         botao.setAttribute("aria-label", "Tirar " + produto.nome + " do carrinho");
         botao.append(criarIcone("cart-check-fill"));
     } else {
@@ -294,7 +295,7 @@ function alternarNoCarrinho(id) {
 // volta a desenhar os cartoes que existem nesta pagina
 function redesenharCartoes() {
     if (grelha) {
-        mostrarPagina(); // catalogo
+        mostrarPagina(); // catalogue
     }
     if (grelhaDestaques) {
         mostrarDestaques(); // novidades do index
@@ -302,7 +303,7 @@ function redesenharCartoes() {
 }
 
 // ----- painel do carrinho -----
-const listaCarrinho = document.getElementById("carrinho-lista");
+const listaCarrinho = document.getElementById("cart-list");
 const iconeCategoria = { livro: "book", brinquedo: "puzzle", utilidade: "backpack" };
 
 // cria uma linha do carrinho
@@ -353,7 +354,7 @@ function desenharCarrinho() {
 
     // mensagem de carrinho vazio
     if (carrinho.length === 0) {
-        const vazioCarrinho = criarElemento("li", "carrinho-vazio text-center py-5");
+        const vazioCarrinho = criarElemento("li", "cart-empty text-center py-5");
         vazioCarrinho.append(criarIcone("inbox"), criarElemento("p", "text-mini mt-3 mb-0", "Inventário vazio"));
         listaCarrinho.append(vazioCarrinho);
     }
@@ -362,17 +363,17 @@ function desenharCarrinho() {
     if (carrinho.length === 1) {
         qtd = "1 item";
     }
-    document.getElementById("carrinho-qtd").textContent = qtd;
-    document.getElementById("carrinho-subtotal").textContent = euros(total);
-    document.getElementById("carrinho-total").textContent = euros(total);
-    document.getElementById("carrinho-finalizar").disabled = carrinho.length === 0; // sem produtos nao finaliza
+    document.getElementById("cart-count").textContent = qtd;
+    document.getElementById("cart-subtotal").textContent = euros(total);
+    document.getElementById("cart-total").textContent = euros(total);
+    document.getElementById("cart-checkout").disabled = carrinho.length === 0; // sem produtos nao finaliza
 }
 
-// botao do carrinho abre o painel ou leva ao catalogo
+// botao do carrinho abre o painel ou leva ao catalogue
 const botaoCarrinho = document.querySelector(".cart-count");
 if (botaoCarrinho) {
     botaoCarrinho.closest("button").addEventListener("click", function () {
-        const painel = document.getElementById("carrinho");
+        const painel = document.getElementById("cart");
         if (painel) {
             bootstrap.Offcanvas.getOrCreateInstance(painel).show();
         } else {
@@ -393,8 +394,8 @@ if (listaCarrinho) {
     });
 
     // finalizar compra fecha o carrinho e abre o checkout
-    document.getElementById("carrinho-finalizar").addEventListener("click", function () {
-        bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("carrinho")).hide();
+    document.getElementById("cart-checkout").addEventListener("click", function () {
+        bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("cart")).hide();
         desenharResumo();
         bootstrap.Modal.getOrCreateInstance(document.getElementById("checkout")).show();
     });
@@ -410,7 +411,7 @@ const portesCorreio = 3.90;
 
 // resumo da compra no checkout
 function desenharResumo() {
-    const resumo = document.getElementById("co-resumo");
+    const resumo = document.getElementById("checkout-summary");
     resumo.replaceChildren();
 
     for (const id of carrinho) {
@@ -426,11 +427,11 @@ function desenharResumo() {
         portes = portesCorreio;
     }
     if (portes === 0) {
-        document.getElementById("co-portes").textContent = "Grátis";
+        document.getElementById("checkout-shipping").textContent = "Grátis";
     } else {
-        document.getElementById("co-portes").textContent = euros(portes);
+        document.getElementById("checkout-shipping").textContent = euros(portes);
     }
-    document.getElementById("co-total").textContent = euros(totalCarrinho() + portes);
+    document.getElementById("checkout-total").textContent = euros(totalCarrinho() + portes);
 }
 
 // pinta o campo de verde ou vermelho
@@ -450,9 +451,9 @@ function marcarCampo(campo, erro) {
 
 // verifica os tres campos
 function validarCheckout() {
-    const nome = document.getElementById("co-nome");
-    const email = document.getElementById("co-email");
-    const tel = document.getElementById("co-tel");
+    const nome = document.getElementById("checkout-name");
+    const email = document.getElementById("checkout-email");
+    const tel = document.getElementById("checkout-phone");
 
     let erroNome = "";
     if (nome.value.trim() === "") {
@@ -485,9 +486,9 @@ if (formCheckout) {
         }
 
         // preenche o level complete antes de esvaziar
-        document.getElementById("lc-itens").textContent = carrinho.length;
-        document.getElementById("lc-total").textContent = document.getElementById("co-total").textContent;
-        document.getElementById("lc-pedido").textContent = "#" + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("level-complete-items").textContent = carrinho.length;
+        document.getElementById("level-complete-total").textContent = document.getElementById("checkout-total").textContent;
+        document.getElementById("level-complete-order").textContent = "#" + Math.floor(1000 + Math.random() * 9000);
 
         // esvazia o carrinho
         carrinho = [];
@@ -519,10 +520,10 @@ const porPagina = 9;
 let paginaAtual = 1;
 let listaAtual = produtos; // lista que aparece no ecra
 
-const grelha = document.getElementById("catalogo-grelha");
-const paginas = document.getElementById("catalogo-paginas");
-const contagem = document.getElementById("catalogo-contagem");
-const vazio = document.getElementById("catalogo-vazio");
+const grelha = document.getElementById("catalogue-grid");
+const paginas = document.getElementById("catalogue-pages");
+const contagem = document.getElementById("catalogue-count");
+const vazio = document.getElementById("catalogue-empty");
 
 // desenha os cartoes da pagina atual
 function mostrarPagina() {
@@ -571,7 +572,7 @@ function criarBotaoPagina(numero, conteudo, rotulo) {
     return item;
 }
 
-// botoes de passar pagina do catalogo
+// botoes de passar pagina do catalogue
 function desenharPaginacao(totalPaginas) {
     paginas.replaceChildren();
     if (totalPaginas <= 1) {
@@ -585,7 +586,7 @@ function desenharPaginacao(totalPaginas) {
 }
 
 // ----- ordenar -----
-const ordenar = document.getElementById("ordenar");
+const ordenar = document.getElementById("sort");
 
 // ordena a lista pela opcao escolhida
 function ordenarLista() {
@@ -642,20 +643,20 @@ function contarCategorias() {
                 total++;
             }
         }
-        const conta = document.querySelector('[data-conta="' + caixa.value + '"]');
+        const conta = document.querySelector('[data-count="' + caixa.value + '"]');
         conta.textContent = "(" + total + ")";
     }
 }
 
 // ----- filtros de idade estado e preco -----
-const formFiltros = document.getElementById("form-filtros");
-const filtroIdade = document.getElementById("f-idade");
-const filtroPreco = document.getElementById("f-preco");
-const precoValor = document.getElementById("f-preco-valor");
+const formFiltros = document.getElementById("filters-form");
+const filtroIdade = document.getElementById("filter-age");
+const filtroPreco = document.getElementById("filter-price");
+const precoValor = document.getElementById("filter-price-value");
 
 // ----- pesquisa por texto -----
-const formBusca = document.getElementById("form-busca");
-const busca = document.getElementById("busca");
+const formBusca = document.getElementById("search-form");
+const busca = document.getElementById("search");
 
 // mostra so os produtos que passam em todos os filtros
 function filtrarProdutos() {
@@ -682,7 +683,7 @@ function filtrarProdutos() {
     mostrarPagina();
 }
 
-// ----- exclusivo para a pagina catalogo -----
+// ----- exclusivo para a pagina catalogue -----
 if (grelha) {
     // um so ouvinte para os botoes da paginacao
     paginas.addEventListener("click", function (evento) {
@@ -744,13 +745,13 @@ if (grelha) {
     filtroPreco.addEventListener("input", filtrarProdutos);
 
     // limpar filtros volta ao formulario original
-    document.getElementById("limpar-filtros").addEventListener("click", function () {
+    document.getElementById("clear-filters").addEventListener("click", function () {
         formFiltros.reset();
         filtrarProdutos();
     });
 
     // mostrar tudo limpa a pesquisa e os filtros
-    document.getElementById("vazio-limpar").addEventListener("click", function () {
+    document.getElementById("empty-clear").addEventListener("click", function () {
         formBusca.reset();
         formFiltros.reset();
         filtrarProdutos();
@@ -761,7 +762,7 @@ if (grelha) {
 }
 
 // ----- novidades na pagina inicial -----
-const grelhaDestaques = document.getElementById("destaques-grelha");
+const grelhaDestaques = document.getElementById("featured-grid");
 
 // desenha os 4 primeiros produtos com novidade
 function mostrarDestaques() {
@@ -794,7 +795,7 @@ if (grelhaDestaques) {
 // xx==xx==xx==xx==xx== (IGOR) xx==xx==xx==xx==xx==
 
 // ----- ano atual no rodape -----
-const anoAtual = document.getElementById("ano-atual");
+const anoAtual = document.getElementById("current-year");
 if (anoAtual) {
     anoAtual.textContent = String(new Date().getFullYear());
 }
