@@ -1,10 +1,32 @@
 /* =========================================================
-   style.css — ponto de entrada único da folha de estilos
+   STYLE.CSS — Ponto de entrada único da folha de estilos
    =========================================================
-   Este ficheiro é carregado em todas as sete páginas. Os estilos
-   estão segmentados em módulos (seguindo a mesma ideia de
-   repartição de js/customer-area/*.js) e importados abaixo.
-   Para alterar uma cor ou um tamanho, edite css/tokens.css.
+   Propósito:
+     Este ficheiro é carregado em todas as sete páginas. Os estilos
+     estão segmentados em módulos (seguindo a mesma ideia de
+     repartição de js/customer-area/*.js) e importados abaixo.
+
+   Depende de:
+     tokens.css (variáveis --c0 a --c15, --font-pixel, --font-body,
+     --px). Carregar DEPOIS dele.
+
+   Usado por:
+     Todas as sete páginas HTML (index, catalogue, about, info, faq,
+     contact, client).
+
+   Convenções:
+     - Comentários em português europeu.
+     - Os @import devem vir antes de qualquer regra CSS.
+
+   Índice:
+     1. Tokens (variáveis CSS)
+     2. Estilos partilhados por todas as páginas
+     3. Catálogo (produtos, filtros, carrinho lateral, paginação)
+     4. Página de contacto (formulário, cartões informativos, modal)
+     5. Página Sobre (ecrã, equipa, estatísticas, power-ups)
+     6. Página Info (info-box, estado dos artigos, entregas)
+     7. Página FAQ (tabs, accordion, helpdesk)
+     8. Regras transversais (hero, componentes pixel, cliente)
    ========================================================= */
 
 /* 1. Tokens (variáveis CSS) */
@@ -16,10 +38,10 @@
 /* 3. Catálogo (produtos, filtros, carrinho lateral, paginação) */
 @import url("catalogue.css");
 
-/* 4. Página de contacto (formulário + cartões informativos + modal) */
+/* 4. Página de contacto (formulário, cartões informativos, modal) */
 @import url("contact.css");
 
-/* 5. Página Sobre (ecra, equipa, estatísticas, power-ups) */
+/* 5. Página Sobre (ecrã, equipa, estatísticas, power-ups) */
 @import url("about.css");
 
 /* 6. Página Info (info-box, estado dos artigos, entregas) */
@@ -175,9 +197,9 @@
 /* Área de cliente só no main do client.html (body com a classe
    pagina-cliente). O header e o footer ficam iguais às das outras
    páginas. O :where filtra a página sem tornar as regras mais fortes.
-   Fica no fim para ganhar como quando estava em ficheiros próprios.
+   Fica no fim para ganhar como quando estava em ficheiros próprios. */
 
-   Letra base do main (antes vinha do body). */
+/* letra base do main (antes vinha do body) */
 :where(.client-page) main {
     font-family: var(--bs-body-font-family);
     font-size: var(--bs-body-font-size);
@@ -441,8 +463,6 @@
 
    Usado por:
      client.html (e qualquer página que queira o mesmo estilo).
-     Os estilos específicos da área do cliente estão nesta secção
-     de style.css.
 
    Convenções:
      - Prefixo "px-" / "btn-px" → componentes da identidade pixel.
