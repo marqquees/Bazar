@@ -172,13 +172,12 @@
     --bs-btn-active-color: var(--c7);
 }
 
-/* ==================== (DANIEL) =================== */
-/* área de cliente só no main do client.html (body com a classe
+/* Área de cliente só no main do client.html (body com a classe
    pagina-cliente). O header e o footer ficam iguais às das outras
    páginas. O :where filtra a página sem tornar as regras mais fortes.
-   Fica no fim para ganhar como quando estava em ficheiros próprios. */
+   Fica no fim para ganhar como quando estava em ficheiros próprios.
 
-/* letra base do main (antes vinha do body) */
+   Letra base do main (antes vinha do body). */
 :where(.client-page) main {
     font-family: var(--bs-body-font-family);
     font-size: var(--bs-body-font-size);
@@ -186,7 +185,6 @@
     color: var(--bs-body-color);
 }
 
-/* ----- antes em css/customer-area/client.css ----- */
 /* =========================================================
    CLIENT.CSS — Estilos da Área do Cliente
    =========================================================
@@ -429,7 +427,6 @@
     color: var(--c8);
 }
 
-/* ----- antes em css/customer-area/base.css ----- */
 /* =========================================================
    BASE.CSS — Base partilhada da Área do Cliente
    =========================================================
@@ -959,4 +956,4 @@
     outline-offset: 2px;
 }
 
-/* xx==xx==xx==xx==xx== (DANIEL) xx==xx==xx==xx==xx== */
+
