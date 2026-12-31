@@ -1,0 +1,25 @@
+/* =========================================================
+   TOKENS GLOBAIS (paleta PICO-8 e tipografia)
+   ========================================================= */
+:root {
+    --c0: #000000;  /* preto        */
+    --c1: #1d2b53;  /* azul-noite   */
+    --c2: #7e2553;  /* ameixa       */
+    --c3: #008751;  /* verde-musgo  */
+    --c4: #ab5236;  /* castanho     */
+    --c5: #5f574f;  /* cinza-escuro */
+    --c6: #c2c3c7;  /* cinza-claro  */
+    --c7: #fff1e8;  /* creme        */
+    --c8: #ff004d;  /* vermelho     */
+    --c9: #ffa300;  /* laranja      */
+    --c10: #ffec27; /* amarelo      */
+    --c11: #00e436; /* verde-lima   */
+    --c12: #29adff; /* azul-céu     */
+    --c13: #83769c; /* lilás        */
+    --c14: #ff77a8; /* rosa         */
+    --c15: #ffccaa; /* pêssego      */
+
+    --font-pixel: "Press Start 2P", "Courier New", monospace;
+    --font-body: "VT323", "Courier New", monospace;
+    --px: 4px;
+}

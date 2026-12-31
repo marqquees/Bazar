@@ -1,0 +1,286 @@
+/* =========================================================
+   CATÁLOGO — estilos da página catalogue.html e componentes
+   de produtos (usados também em index.html e nas cards)
+   ========================================================= */
+
+/* contador do carrinho */
+.px-count {
+    background-color: var(--c8);
+    color: var(--c7);
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    padding: 5px 6px;
+    box-shadow: 0 0 0 2px var(--c0);
+}
+/* contador some quando o carrinho está vazio */
+.px-count:empty { display: none; }
+
+/* ----- catálogo ----- */
+.catalogue {
+    font-family: var(--font-body);
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+/* campos de texto e selects com contorno pixel */
+.catalogue .form-control, .catalogue .form-select {
+    background-color: var(--c7);
+    color: var(--c0);
+    border: 0;
+    border-radius: 0;
+    transition: none;
+    box-shadow:
+        -4px 0 0 0 var(--c0),
+        4px 0 0 0 var(--c0),
+        0 -4px 0 0 var(--c0),
+        0 4px 0 0 var(--c0),
+        12px 12px 0 0 var(--c0);
+}
+/* campo ativo fica com o contorno azul */
+.catalogue .form-control:focus, .catalogue .form-select:focus {
+    background-color: var(--c7);
+    color: var(--c0);
+    box-shadow:
+        -4px 0 0 0 var(--c12),
+        4px 0 0 0 var(--c12),
+        0 -4px 0 0 var(--c12),
+        0 4px 0 0 var(--c12),
+        12px 12px 0 0 var(--c0);
+}
+.catalogue .form-control::placeholder { color: var(--c5); }
+
+/* botão de categoria escolhida (o JS põe/tira a classe "active") */
+.catalogue .cat-btn.active {
+    background-color: var(--c8);
+    color: var(--c7);
+}
+.catalogue .cat-btn.active:hover { background-color: var(--c14); }
+
+/* botão "filtros" (apenas em ecrã pequeno) */
+.catalogue .btn-filters {
+    background-color: var(--c1);
+    color: var(--c7);
+}
+.catalogue .btn-filters:hover { background-color: var(--c13); color: var(--c7); }
+.catalogue .btn-filters:active { background-color: var(--c0); color: var(--c10); }
+
+/* menu dos filtros */
+.catalogue .px-window {
+    background-color: var(--c7);
+    color: var(--c0);
+    box-shadow:
+        -4px 0 0 0 var(--c0),
+        4px 0 0 0 var(--c0),
+        0 -4px 0 0 var(--c0),
+        0 4px 0 0 var(--c0),
+        12px 12px 0 0 var(--c0);
+}
+/* barra de título do menu de filtros */
+.catalogue .px-window-bar {
+    background-color: var(--c10);
+    color: var(--c0);
+    border-bottom: 4px solid var(--c0);
+}
+.catalogue .filter-count { color: var(--c5); }
+.catalogue .stars .bi { color: var(--c9); }
+
+/* checkbox */
+.catalogue .form-check-input {
+    background-color: var(--c7);
+    border: 3px solid var(--c0);
+    border-radius: 0;
+}
+.catalogue .form-check-input:checked {
+    background-color: var(--c8);
+    border-color: var(--c0);
+}
+.catalogue .form-check-input:focus {
+    box-shadow: none;
+    outline: 2px dashed var(--c12);
+    outline-offset: 2px;
+}
+
+/* slider do preço: (-webkit- é para o Chrome/Edge, -moz- é para o Firefox) */
+.catalogue .form-range::-webkit-slider-runnable-track {
+    background-color: var(--c6);
+    border-radius: 0;
+    box-shadow: 0 0 0 3px var(--c0);
+}
+.catalogue .form-range::-moz-range-track {
+    background-color: var(--c6);
+    border-radius: 0;
+    box-shadow: 0 0 0 3px var(--c0);
+}
+.catalogue .form-range::-webkit-slider-thumb,
+.catalogue .form-range::-webkit-slider-thumb:active {
+    background-color: var(--c8);
+    border-radius: 0;
+    box-shadow: 0 0 0 3px var(--c0);
+}
+.catalogue .form-range::-moz-range-thumb,
+.catalogue .form-range::-moz-range-thumb:active {
+    background-color: var(--c8);
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 0 0 3px var(--c0);
+}
+.catalogue .form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--c0), 0 0 0 6px var(--c12); }
+.catalogue .form-range:focus::-moz-range-thumb { box-shadow: 0 0 0 3px var(--c0), 0 0 0 6px var(--c12); }
+.catalogue h2, .catalogue h3, .catalogue .font-pixel {
+    font-family: var(--font-pixel);
+    line-height: 1.6;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+/* títulos */
+.catalogue h2 { font-size: 14px; }
+.catalogue h3 { font-size: 12px; }
+
+/* (tablet e PC) */
+@media (min-width: 768px) {
+    .catalogue h2 { font-size: 19px; }
+    .catalogue h3 { font-size: 14px; }
+}
+.catalogue .text-mini {
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+.modal-level .lead { font-size: 25px; } /* texto do nível completo */
+.catalogue .form-control, .catalogue .form-select {
+    font-family: var(--font-body);
+    font-size: 21px;
+    line-height: 1.2;
+}
+.catalogue .form-label {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+.catalogue .stars .bi { font-size: 14px; }
+
+/* carrinho */
+.catalogue .price {
+    font-family: var(--font-pixel);
+    font-size: 13px;
+}
+.catalogue .product-meta { font-size: 18px; }
+.catalogue .lc-title { font-size: 16px; }
+.catalogue .lc-trophy { font-size: 72px; }
+@media (min-width: 768px) {
+    .catalogue .lc-title { font-size: 26px; }
+    .catalogue .lc-trophy { font-size: 104px; }
+}
+.catalogue .lc-value {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+}
+
+/* ----- cartão do produto ----- */
+.catalogue .card-px {
+    background-color: var(--c7);
+    color: var(--c0);
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+        -4px 0 0 0 var(--c0),
+        4px 0 0 0 var(--c0),
+        0 -4px 0 0 var(--c0),
+        0 4px 0 0 var(--c0),
+        12px 12px 0 0 var(--c0);
+}
+.catalogue .card-px .card-title { font-size: 10px; }
+
+/* fundo colorido da imagem do produto */
+.catalogue .product-art { border-bottom: 4px solid var(--c0); }
+/* sombra da imagem PNG */
+.catalogue .product-img { filter: drop-shadow(4px 4px 10px var(--c0)); }
+/* cores de fundo dos cartões e do carrinho */
+.catalogue .art-yellow { background-color: var(--c10); color: var(--c9); }
+.catalogue .art-pink   { background-color: var(--c14); color: var(--c7); }
+.catalogue .art-green  { background-color: var(--c11); color: var(--c3); }
+.catalogue .art-peach  { background-color: var(--c15); color: var(--c8); }
+.catalogue .art-gray   { background-color: var(--c5); color: var(--c7); }
+
+/* etiquetas de categoria e novidade */
+.catalogue .px-badge {
+    display: inline-block;
+    background-color: var(--c10);
+    color: var(--c0);
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    padding: 6px 8px;
+    box-shadow:
+        -2px 0 0 0 var(--c0),
+        2px 0 0 0 var(--c0),
+        0 -2px 0 0 var(--c0),
+        0 2px 0 0 var(--c0),
+        2px 2px 0 0 var(--c0);
+}
+.catalogue .badge-book     { background-color: var(--c12); }
+.catalogue .badge-toy { background-color: var(--c14); }
+.catalogue .badge-utility      { background-color: var(--c11); }
+.catalogue .badge-new      { background-color: var(--c8); color: var(--c7); }
+
+/* preços */
+.catalogue .price { color: var(--c8); }
+.catalogue .price-old {
+    color: var(--c5);
+    font-size: 17px;
+    text-decoration: line-through;
+}
+.catalogue .product-meta { color: var(--c5); }
+
+/* botão cinzento quando o produto já está no carrinho */
+.catalogue .btn-px.no-cart,
+.catalogue .btn-px.no-cart:hover { background-color: var(--c6); color: var(--c0); }
+
+/* ----- nada encontrado ----- */
+.catalogue .catalogue-empty {
+    background-color: var(--c0);
+    color: var(--c7);
+    border: 4px solid var(--c5);
+}
+.catalogue .catalogue-empty > .bi { font-size: 48px; color: var(--c10); } /* só o ícone grande */
+.catalogue .catalogue-empty .text-mini { color: var(--c10); }
+
+/* ----- paginação ----- */
+.catalogue .page-px .page-link {
+    background-color: var(--c7);
+    color: var(--c0);
+    border: 0;
+    border-radius: 0;
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    box-shadow:
+        -3px 0 0 0 var(--c0),
+        3px 0 0 0 var(--c0),
+        0 -3px 0 0 var(--c0),
+        0 3px 0 0 var(--c0),
+        6px 6px 0 0 var(--c0);
+}
+.catalogue .page-px .page-link:hover { background-color: var(--c10); }
+.catalogue .page-px .active > .page-link { background-color: var(--c8); color: var(--c7); }
+.catalogue .page-px .disabled > .page-link { background-color: var(--c6); color: var(--c5); }
+
+/* ----- carrinho lateral ----- */
+.catalogue .px-thumb {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    box-shadow: 0 0 0 3px var(--c0);
+    text-shadow: 2px 2px 0 var(--c0);
+}
+/* botão do lixo */
+.catalogue .icon-link-px {
+    background: none;
+    border: 0;
+    color: var(--c0);
+    font-size: 19px;
+}
+.catalogue .icon-link-px:hover { color: var(--c8); }
+.catalogue .cart-empty .bi { font-size: 48px; color: var(--c6); }

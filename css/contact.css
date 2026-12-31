@@ -1,0 +1,118 @@
+/* =========================================================
+   CONTACTO — estilos da página contact.html e do modal de
+   contacto partilhado (injetado por js/layout.js)
+   ========================================================= */
+
+/* Cartões mais finos e proporcionais (usados nos cartões informativos
+   e no formulário de contacto) */
+.pixel-card {
+    background-color: var(--c7);
+    border: 2px solid var(--c0);
+    box-shadow: 3px 3px 0px var(--c0);
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pixel-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px var(--c0);
+}
+
+.highlight-card {
+    background-color: var(--c15);
+}
+
+/* Botão retro de envio (estilo pixel, coerente com a identidade do site) */
+.btn-pixel {
+    background-color: var(--c10);
+    color: var(--c0);
+    border: 2px solid var(--c0);
+    box-shadow: 2px 2px 0px var(--c0);
+    border-radius: 4px;
+    transition: transform 0.15s ease;
+}
+
+.btn-pixel:hover {
+    background-color: var(--c0);
+    color: var(--c7);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--c0);
+}
+
+/* Botão flutuante do envelope (colado à direita) */
+/* a sombra em degrau vai para a esquerda para não ficar fora do ecrã */
+.btn-contact,
+.btn-contact:hover,
+.btn-contact:focus-visible {
+    box-shadow:
+        -4px 0 0 0 var(--c0),
+        0 -4px 0 0 var(--c0),
+        0 4px 0 0 var(--c0),
+        -8px 8px 0 0 var(--c0);
+}
+/* ao clicar afunda para a esquerda */
+.btn-contact:active {
+    box-shadow:
+        -4px 0 0 0 var(--c0),
+        0 -4px 0 0 var(--c0),
+        0 4px 0 0 var(--c0),
+        -4px 4px 0 0 var(--c0);
+    transform: translate(-4px, 4px);
+}
+
+/* Personalização e foco dos campos do formulário de contacto */
+.contact-form .form-control,
+.contact-form .form-select,
+.contact-modal .form-control,
+.contact-modal .form-select {
+    border-radius: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* CORREÇÃO DO SALTO DA PÁGINA (BOOTSTRAP MODAL FIX) */
+body.modal-open {
+    padding-right: 0 !important;
+    overflow: auto !important;
+}
+
+/* ===== TIPOGRAFIA RETRO (tokens globais) =====  */
+.pixel-footer,
+.contact-modal,
+.contact-form,
+.pixel-card,
+.pixel-card h6,
+.pixel-card p,
+.pixel-card span,
+.pixel-card div,
+.pixel-card label,
+.pixel-card input,
+.pixel-card select,
+.pixel-card textarea {
+    font-family: var(--font-body);
+    letter-spacing: 0.5px;
+}
+
+.contact-modal .modal-title,
+.contact-modal .form-label,
+.contact-modal .form-control,
+.contact-modal .form-select,
+.contact-modal .btn {
+    font-family: var(--font-body);
+}
+
+.btn-pixel,
+.position-fixed button {
+    font-family: var(--font-pixel);
+}
+
+/* Utilitário de texto compacto no rodapé */
+.extra-small {
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+/* Rodapé */
+.pixel-footer {
+    background-color: var(--c7);
+    border-top: 3px solid var(--c0);
+}

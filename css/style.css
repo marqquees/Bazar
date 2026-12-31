@@ -1,465 +1,86 @@
 /* =========================================================
-   TOKENS GLOBAIS (paleta PICO-8 e tipografia)
+   style.css — ponto de entrada único da folha de estilos
+   =========================================================
+   Este ficheiro é carregado em todas as sete páginas. Os estilos
+   estão segmentados em módulos (seguindo a mesma ideia de
+   repartição de js/customer-area/*.js) e importados abaixo.
+   Para alterar uma cor ou um tamanho, edite css/tokens.css.
    ========================================================= */
-:root {
-    --c0: #000000;  /* preto        */
-    --c1: #1d2b53;  /* azul-noite   */
-    --c2: #7e2553;  /* ameixa       */
-    --c3: #008751;  /* verde-musgo  */
-    --c4: #ab5236;  /* castanho     */
-    --c5: #5f574f;  /* cinza-escuro */
-    --c6: #c2c3c7;  /* cinza-claro  */
-    --c7: #fff1e8;  /* creme        */
-    --c8: #ff004d;  /* vermelho     */
-    --c9: #ffa300;  /* laranja      */
-    --c10: #ffec27; /* amarelo      */
-    --c11: #00e436; /* verde-lima   */
-    --c12: #29adff; /* azul-céu     */
-    --c13: #83769c; /* lilás        */
-    --c14: #ff77a8; /* rosa         */
-    --c15: #ffccaa; /* pêssego      */
 
-    --font-pixel: "Press Start 2P", "Courier New", monospace;
-    --font-body: "VT323", "Courier New", monospace;
-    --px: 4px;
-}
+/* 1. Tokens (variáveis CSS) */
+@import url("tokens.css");
 
-/* ===== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) ===== */
-/* Contentores de partials partilhados (js/layout.js) não alteram o layout. */
-[data-layout] {
-    display: contents;
-}
+/* 2. Estilos partilhados por todas as páginas */
+@import url("global.css");
 
-/* barra de scroll sempre visivel, assim as paginas curtas e as longas
-   tem a mesma largura e o site não "salta" ao mudar de pagina */
-html {
-    overflow-y: scroll;
-}
+/* 3. Catálogo (produtos, filtros, carrinho lateral, paginação) */
+@import url("catalogue.css");
 
-body {
-    background-color: var(--c1);
-    background-image:
-        linear-gradient(var(--c0) 2px, transparent 2px),
-        linear-gradient(90deg, var(--c0) 2px, transparent 2px);
-    background-size: 32px 32px;
-}
+/* 4. Página de contacto (formulário + cartões informativos + modal) */
+@import url("contact.css");
 
-/* titulo principal */
-h1 {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 17px;
+/* 5. Página Sobre (ecra, equipa, estatísticas, power-ups) */
+@import url("about.css");
+
+/* 6. Página Info (info-box, estado dos artigos, entregas) */
+@import url("info.css");
+
+/* 7. Página FAQ (tabs, accordion, helpdesk) */
+@import url("faq.css");
+
+/* =========================================================
+   Regras transversais que não pertencem a nenhum módulo
+   ========================================================= */
+
+/* Componente hero: estilos scope ao próprio bloco, sem classes
+   de uso único (apenas index.html). */
+.hero h1 {
+    font-family: var(--font-pixel);
+    font-size: 18px;
     line-height: 1.6;
     text-transform: uppercase;
     overflow-wrap: anywhere;
-    color: #ffffff;
-    text-shadow:
-        2px 2px 0 #4c072b,
-        3px 3px 0 var(--c8),
-        5px 5px 0 var(--c12),
-        8px 8px 0 var(--c0);
-}
-@media (min-width: 768px) {
-    h1 { font-size: 28px; }
-}
-
-/* HUD (barra preta do topo) */
-.hud { 
-    background-color: var(--c0);
-    color: var(--c6);
-    font-family: "Courier New", Courier, monospace;
-    font-size: 14px;
-    text-transform: uppercase;
-    border-bottom: 4px solid var(--c5);
-}
-.hud-hl   { color: var(--c11); }
-.hud-coin { color: var(--c10); }
-
- /* navbar */
-.navbar-px {
-    background-color: var(--c7);
-    box-shadow:
-        0 2px 0 0 var(--c5),
-        0 6px 0 0 var(--c8),
-        0 8px 0 0 var(--c12),
-        0 12px 0 0 var(--c0);
-}
-/* logo */
-.navbar-px .navbar-brand img {
-    width: 160px; /* telemovel com espaco para os 3 botoes */
-    height: auto; /* para nao deformar */
-}
-/* acima de 768px (tablet) */
-@media (min-width: 768px) {
-    .navbar-px .navbar-brand img { width: 300px; }
-}
-.navbar-px .nav-link {
     color: var(--c0);
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 9px;
-    text-transform: uppercase;
-    padding: 13px 12px;
+    text-shadow: none; /* tira a sombra do h1 geral */
 }
-.navbar-px .nav-link:hover,
-.navbar-px .nav-link:focus { background-color: var(--c10); color: var(--c0); }
-.navbar-px .nav-link.active { background-color: var(--c8); color: var(--c7); }
-.navbar-px .navbar-toggler {
+
+@media (min-width: 768px) {
+    .hero h1 {
+        font-size: 24px;
+    }
+}
+
+.hero .highlight {
     background-color: var(--c10);
-    color: var(--c0);
-    font-size: 22px;
-    padding: 3px 9px;
+    padding: 0 4px;
 }
 
-/* bordas pixel com contorno preto e sombra em degrau */
-/* as 4 primeiras sombras sao o contorno (esquerda, direita, cima, baixo); o último é a sombra degrau */
-.btn-px, .btn-px:hover, .btn-px:focus-visible {
-    border: 0;
-    border-radius: 0;
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        8px 8px 0 0 var(--c0);
-}
-/* menu hamburguer */
-.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus {
-    border: 0;
-    border-radius: 0;
-    box-shadow:
-        -3px 0 0 0 var(--c0),
-        3px 0 0 0 var(--c0),
-        0 -3px 0 0 var(--c0),
-        0 3px 0 0 var(--c0),
-        6px 6px 0 0 var(--c0);
-}
-/* botao */
-.btn-px:active {
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        4px 4px 0 0 var(--c0);
-    transform: translate(4px, 4px);
-}
-.btn-px:focus-visible, .navbar-px .navbar-toggler:focus-visible {
-    outline: 2px dashed var(--c10);
-    outline-offset: 8px;
-}
-
-/* botoes */
-.btn-px {
-    --bs-btn-font-family: "Press Start 2P", "Courier New", monospace;
-    --bs-btn-font-size: 10px;
-    --bs-btn-line-height: 1.5;
-    --bs-btn-padding-x: 16px;
-    --bs-btn-padding-y: 13px;
-    --bs-btn-bg: var(--c7);
-    --bs-btn-color: var(--c0);
-    --bs-btn-hover-bg: var(--c10);
-    --bs-btn-hover-color: var(--c0);
-    --bs-btn-active-bg: var(--c9);
-    --bs-btn-active-color: var(--c0);
-    text-transform: uppercase;
-    transition: none;
-}
-.btn-px.btn-sm { --bs-btn-font-size: 8px; --bs-btn-padding-x: 11px; --bs-btn-padding-y: 10px; }
-.btn-px .bi { font-size: 16px; line-height: 1; vertical-align: -2px; }
-.btn-px.btn-sm .bi { font-size: 14px; }
-
-.btn-px-blue   { --bs-btn-bg: var(--c12); --bs-btn-active-bg: var(--c1); --bs-btn-active-color: var(--c7); }
-.btn-px-yellow { --bs-btn-bg: var(--c10); --bs-btn-hover-bg: var(--c9); --bs-btn-active-bg: var(--c4); --bs-btn-active-color: var(--c7); }
-
-/* titulo e subtitulo no topo de cada pagina (header com a classe stage-title) */
-.stage-title {
-    color: var(--c7);
-}
-/* subtitulo igual em todas as paginas */
-.stage-title .lead {
-    font-family: "VT323", "Courier New", monospace;
-    font-size: 30px;
+.hero .lead {
+    font-family: var(--font-body);
+    font-size: 24px;
     line-height: 1.3;
-    color: #c0c0c0;
+    color: var(--c1);
+    max-width: 58ch;
 }
-/* xx==xx==xx==xx==xx== (CSS GLOBAL - POSSÍVEL CONFLITO, CUIDADO AO ALTERAR!) xx==xx==xx==xx==xx==  */
 
-
-/* ==================== (DAYANE) =================== */
-/* contador do carrinho */
-.px-count {
-    background-color: var(--c8);
-    color: var(--c7);
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 8px;
-    padding: 5px 6px;
-    box-shadow: 0 0 0 2px var(--c0);
-}
-/* contador some quando o carrinho esta vazio */
-.px-count:empty { display: none; }
-
-/* ----- catalogo:----- */
-.catalogue {
-    font-family: "VT323", "Courier New", monospace;
+.hero .modes {
+    font-family: var(--font-body);
     font-size: 21px;
     line-height: 1.3;
 }
 
-
-/* campos de texto e selects com contorno pixel */
-.catalogue .form-control, .catalogue .form-select {
-    background-color: var(--c7);
-    color: var(--c0);
-    border: 0;
-    border-radius: 0;
-    transition: none;
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        12px 12px 0 0 var(--c0);
-}
-/* campo ativo fica com o contorno azul */
-.catalogue .form-control:focus, .catalogue .form-select:focus {
-    background-color: var(--c7);
-    color: var(--c0);
-    box-shadow:
-        -4px 0 0 0 var(--c12),
-        4px 0 0 0 var(--c12),
-        0 -4px 0 0 var(--c12),
-        0 4px 0 0 var(--c12),
-        12px 12px 0 0 var(--c0);
-}
-.catalogue .form-control::placeholder { color: var(--c5); }
-
-/* botao de categoria escolhida (o JS põe/tira a classe "active") */
-.catalogue .cat-btn.active {
-    background-color: var(--c8);
-    color: var(--c7);
-}
-.catalogue .cat-btn.active:hover { background-color: var(--c14); }
-
-/* botao "filtros" (apenas em ecrã pequeno) */
-.catalogue .btn-filters {
-    background-color: var(--c1);
-    color: var(--c7);
-}
-.catalogue .btn-filters:hover { background-color: var(--c13); color: var(--c7); }
-.catalogue .btn-filters:active { background-color: var(--c0); color: var(--c10); }
-
-/* menu dos filtros */
-.catalogue .px-window {
-    background-color: var(--c7);
-    color: var(--c0);
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        12px 12px 0 0 var(--c0);
-}
-/* barra de titulo do menu de filtros */
-.catalogue .px-window-bar {
-    background-color: var(--c10);
-    color: var(--c0);
-    border-bottom: 4px solid var(--c0);
-}
-.catalogue .filter-count { color: var(--c5); }
-.catalogue .stars .bi { color: var(--c9); }
-
-/* checkbox */
-.catalogue .form-check-input {
-    background-color: var(--c7);
-    border: 3px solid var(--c0);
-    border-radius: 0;
-}
-.catalogue .form-check-input:checked {
-    background-color: var(--c8);
-    border-color: var(--c0);
-}
-.catalogue .form-check-input:focus {
-    box-shadow: none;
-    outline: 2px dashed var(--c12);
-    outline-offset: 2px;
+.hero .modes .bi {
+    font-size: 18px;
+    flex-shrink: 0;
 }
 
-/* slider do preço: (-webkit- é para o chrome/Edge, -moz- é para o firefox) */
-.catalogue .form-range::-webkit-slider-runnable-track {
-    background-color: var(--c6);
-    border-radius: 0;
-    box-shadow: 0 0 0 3px var(--c0);
-}
-.catalogue .form-range::-moz-range-track {
-    background-color: var(--c6);
-    border-radius: 0;
-    box-shadow: 0 0 0 3px var(--c0);
-}
-.catalogue .form-range::-webkit-slider-thumb,
-.catalogue .form-range::-webkit-slider-thumb:active {
-    background-color: var(--c8);
-    border-radius: 0;
-    box-shadow: 0 0 0 3px var(--c0);
-}
-.catalogue .form-range::-moz-range-thumb,
-.catalogue .form-range::-moz-range-thumb:active {
-    background-color: var(--c8);
-    border: 0;
-    border-radius: 0;
-    box-shadow: 0 0 0 3px var(--c0);
-}
-.catalogue .form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--c0), 0 0 0 6px var(--c12); }
-.catalogue .form-range:focus::-moz-range-thumb { box-shadow: 0 0 0 3px var(--c0), 0 0 0 6px var(--c12); }
-.catalogue h2, .catalogue h3, .catalogue .font-pixel {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    line-height: 1.6;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-}
-/* titulos */
-.catalogue h2 { font-size: 14px; }
-.catalogue h3 { font-size: 12px; }
-
-/* (tablet e pc) */
-@media (min-width: 768px) {
-    .catalogue h2 { font-size: 19px; }
-    .catalogue h3 { font-size: 14px; }
-}
-.catalogue .text-mini {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 9px;
-    line-height: 1.8;
-    text-transform: uppercase;
-}
-.modal-level .lead { font-size: 25px; } /* texto do level complete */
-.catalogue .form-control, .catalogue .form-select {
-    font-family: "VT323", "Courier New", monospace;
-    font-size: 21px;
-    line-height: 1.2;
-}
-.catalogue .form-label {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 8px;
-    line-height: 1.8;
-    text-transform: uppercase;
-}
-.catalogue .stars .bi { font-size: 14px; }
-
-/* carrinho*/
-.catalogue .price {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 13px;
-}
-.catalogue .product-meta { font-size: 18px; }
-.catalogue .lc-title { font-size: 16px; }
-.catalogue .lc-trophy { font-size: 72px; }
-@media (min-width: 768px) {
-    .catalogue .lc-title { font-size: 26px; }
-    .catalogue .lc-trophy { font-size: 104px; }
-}
-.catalogue .lc-value {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 10px;
-}
-
-/* ----- cartao do produto ----- */
-.catalogue .card-px {
-    background-color: var(--c7);
-    color: var(--c0);
-    border: 0;
-    border-radius: 0;
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        12px 12px 0 0 var(--c0);
-}
-.catalogue .card-px .card-title { font-size: 10px; }
-
-/* fundo colorido da imagem do produto */
-.catalogue .product-art { border-bottom: 4px solid var(--c0); }
-/* sombra da imagem png */
-.catalogue .product-img { filter: drop-shadow(4px 4px 10px var(--c0)); }
-/* cores de fundo dos cartoes e do carrinho */
-.catalogue .art-yellow { background-color: var(--c10); color: var(--c9); }
-.catalogue .art-pink   { background-color: var(--c14); color: var(--c7); }
-.catalogue .art-green  { background-color: var(--c11); color: var(--c3); }
-.catalogue .art-peach  { background-color: var(--c15); color: var(--c8); }
-.catalogue .art-gray   { background-color: var(--c5); color: var(--c7); }
-
-/* etiquetas de categoria e novidade */
-.catalogue .px-badge {
-    display: inline-block;
-    background-color: var(--c10);
-    color: var(--c0);
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 7px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    padding: 6px 8px;
-    box-shadow:
-        -2px 0 0 0 var(--c0),
-        2px 0 0 0 var(--c0),
-        0 -2px 0 0 var(--c0),
-        0 2px 0 0 var(--c0),
-        2px 2px 0 0 var(--c0);
-}
-.catalogue .badge-book     { background-color: var(--c12); }
-.catalogue .badge-toy { background-color: var(--c14); }
-.catalogue .badge-utility      { background-color: var(--c11); }
-.catalogue .badge-new      { background-color: var(--c8); color: var(--c7); }
-
-/* precos */
-.catalogue .price { color: var(--c8); }
-.catalogue .price-old {
-    color: var(--c5);
-    font-size: 17px;
-    text-decoration: line-through;
-}
-.catalogue .product-meta { color: var(--c5); }
-
-/* botao cinzento quando o produto ja esta no carrinho */
-.catalogue .btn-px.no-cart,
-.catalogue .btn-px.no-cart:hover { background-color: var(--c6); color: var(--c0); }
-
-/* ----- nada encontrado ----- */
-.catalogue .catalogue-empty {
-    background-color: var(--c0);
-    color: var(--c7);
-    border: 4px solid var(--c5);
-}
-.catalogue .catalogue-empty > .bi { font-size: 48px; color: var(--c10); } /* so o icone grande */
-.catalogue .catalogue-empty .text-mini { color: var(--c10); }
-
-/* ----- paginacao ----- */
-.catalogue .page-px .page-link {
-    background-color: var(--c7);
-    color: var(--c0);
-    border: 0;
-    border-radius: 0;
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 9px;
-    box-shadow:
-        -3px 0 0 0 var(--c0),
-        3px 0 0 0 var(--c0),
-        0 -3px 0 0 var(--c0),
-        0 3px 0 0 var(--c0),
-        6px 6px 0 0 var(--c0);
-}
-.catalogue .page-px .page-link:hover { background-color: var(--c10); }
-.catalogue .page-px .active > .page-link { background-color: var(--c8); color: var(--c7); }
-.catalogue .page-px .disabled > .page-link { background-color: var(--c6); color: var(--c5); }
-
-/* ==================== (IGOR) =================== */
-    /* CSS do igor aqui */
-/* ==================== COMPONENTES PIXEL ==================== */
-
+/* Componentes pixel partilhados (usados em várias páginas) */
 .font-pixel {
-    font-family: "Press Start 2P", "Courier New", monospace;
+    font-family: var(--font-pixel);
 }
 
 .text-mini {
-    font-family: "Press Start 2P", "Courier New", monospace;
+    font-family: var(--font-pixel);
     font-size: 9px;
     line-height: 1.8;
     text-transform: uppercase;
@@ -529,8 +150,6 @@ h1 {
     transition: transform .15s ease;
 }
 
-
-
 /* ----- carrinho lateral ----- */
 .offcanvas.offcanvas-px {
     background-color: var(--c7);
@@ -544,26 +163,8 @@ h1 {
     background-color: var(--c10);
     border-bottom: 4px solid var(--c0);
 }
-/* miniatura do produto no carrinho */
-.catalogue .px-thumb {
-    width: 48px;
-    height: 48px;
-    font-size: 26px;
-    box-shadow: 0 0 0 3px var(--c0);
-    text-shadow: 2px 2px 0 var(--c0);
-}
-/* botao do lixo */
-.catalogue .icon-link-px {
-    background: none;
-    border: 0;
-    color: var(--c0);
-    font-size: 19px;
-}
-.catalogue .icon-link-px:hover { color: var(--c8); }
-.catalogue .cart-empty .bi { font-size: 48px; color: var(--c6); }
 
-
-
+/* botão verde extra (não coberto pelos btn-px-*) */
 .btn-px-green {
     --bs-btn-bg: var(--c11);
     --bs-btn-hover-bg: var(--c10);
@@ -571,620 +172,11 @@ h1 {
     --bs-btn-active-color: var(--c7);
 }
 
-
-
-/* Componente hero: estilos scope ao próprio bloco, sem classes de uso único. */
-
-.hero h1 {
-    font-family: var(--font-pixel);
-    font-size: 18px;
-    line-height: 1.6;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-    color: var(--c0);
-    text-shadow: none; /* tira a sombra do h1 geral */
-}
-
-@media (min-width: 768px) {
-    .hero h1 {
-        font-size: 24px;
-    }
-}
-
-.hero .highlight {
-    background-color: var(--c10);
-    padding: 0 4px;
-}
-
-.hero .lead {
-    font-family: var(--font-body);
-    font-size: 24px;
-    line-height: 1.3;
-    color: var(--c1);
-    max-width: 58ch;
-}
-
-.hero .modes {
-    font-family: var(--font-body);
-    font-size: 21px;
-    line-height: 1.3;
-}
-
-.hero .modes .bi {
-    font-size: 18px;
-    flex-shrink: 0;
-}
-
-/* ==================== SOBRE (IGOR) ==================== */
-
-/*SOBRE*/
-
-.stage-num {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 9px;
-    line-height: 1.8;
-    text-transform: uppercase;
-    color: var(--c10);
-}
-
-/* nos cartoes claros o amarelo nao se le */
-.px-tile .stage-num {
-    color: var(--c2);
-}
-
-
-/* TÍTULOS DE SECÇÃO*/
-
-.section-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 14px;
-    line-height: 1.6;
-    text-transform: uppercase;
-
-    color: var(--c7);
-}
-
-@media (min-width: 768px) {
-    .section-title {
-        font-size: 19px;
-    }
-}
-
-/* HISTÓRIA*/
-
-.screen-icon {
-    font-size: 72px;
-}
-
-/* POWER-UPS */
-
-.tile-icon {
-    font-size: 60px;
-}
-
-.tile-sm {
-    font-size: 40px;
-}
-
-.tile-blue   { color: var(--c12); }
-.tile-green  { color: var(--c11); }
-.tile-pink   { color: var(--c14); }
-.tile-orange { color: var(--c9); }
-
-/* TÍTULOS NOS CARTÕES*/
-
-.px-tile h3 {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 10px;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-@media (min-width: 768px) {
-    .px-tile h3 {
-        font-size: 12px;
-    }
-}
-
-/* EQUIPA*/
-
-.avatar-px {
-    width: 96px;
-    height: 96px;
-
-    color: var(--c7);
-    font-size: 48px;
-
-    border: 4px solid var(--c0);
-
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        8px 8px 0 0 var(--c0);
-}
-
-.avatar-lilac {
-    background-color: var(--c13);
-}
-
-.badge-leader {
-    display: inline-block;
-
-    background-color: var(--c10);
-    color: var(--c0);
-
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 7px;
-    line-height: 1.4;
-
-    padding: 6px 8px;
-
-    box-shadow:
-        -2px 0 0 0 var(--c0),
-        2px 0 0 0 var(--c0),
-        0 -2px 0 0 var(--c0),
-        0 2px 0 0 var(--c0),
-        2px 2px 0 0 var(--c0);
-}
-
-.team-role {
-    color: var(--c5);
-}
-
-/* Garante que o container do avatar não deixa a imagem sair fora das bordas */
-.avatar-wrapper {
-    position: relative;
-    overflow: hidden;
-}
-
-/* Estilo para a imagem do avatar */
-.avatar-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Garante que a foto preenche o quadrado sem distorcer */
-    object-position: center top; /* Foca a imagem no rosto/cabeça */
-    display: block;
-
-    /* SEGURANÇA RETRO: Evita que o browser desfoque a pixel art ao redimensionar */
-    image-rendering: pixelated;
-    image-rendering: -moz-pixelated;
-    image-rendering: crisp-edges;
-}
-
-/* ESTATÍSTICAS*/
-
-.stat-number {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 18px;
-
-    color: var(--c10);
-
-    text-shadow:
-        2px 2px 0 var(--c8),
-        4px 4px 0 var(--c0);
-}
-
-@media (min-width: 768px) {
-    .stat-number {
-        font-size: 24px;
-    }
-}
-
-/* ==================== INFO (IGOR) ==================== */
-/* tamanho das caixas */
-.info-box {
-    min-height: 250px;
-}
-
-/* lista COMO COMPRAR / COMO VENDER */
-.info-list {
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 9px;
-    line-height: 2;
-}
-
-/* ==========================================
-   ESTADO DOS ARTIGOS + ENTREGAS
-   ========================================== */
-
-.item-status,
-.info-entrega {
-    min-height: 105px; /* garante a mesma altura por linha */
-    padding: 20px 0;
-    border-bottom: 4px dashed var(--c6);
-    align-items: flex-start;
-}
-
-.item-status:last-child,
-.info-entrega:last-child {
-    border-bottom: 0;
-}
-
-/* área de texto ocupa o espaço restante */
-.item-status > div,
-.info-entrega > div {
-    flex: 1;
-}
-
-/* tipografia uniforme */
-.item-status h3,
-.item-status p,
-.info-entrega h3,
-.info-entrega p {
-    font-family: "Press Start 2P", "Courier New", monospace;
-}
-
-.item-status h3,
-.info-entrega h3 {
-    font-size: 10px;
-    line-height: 1.8;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-
-.item-status p,
-.info-entrega p {
-    font-size: 9px;
-    line-height: 2;
-    margin-bottom: 0;
-}
-
-/* estrelas */
-.stars .bi {
-    color: var(--c9);
-    font-size: 18px;
-}
-
-/* ícones das entregas */
-.info-entrega .tile-icon {
-    width: 60px;      /* reserva espaço semelhante às estrelas */
-    min-width: 60px;
-    font-size: 30px;
-    line-height: 1;
-    text-align: center;
-}
-
-/* cores dos ícones */
-.hand-icon {
-    color: #55d85a;
-}
-
-.mail-icon {
-    color: #f0a52b;
-}
-
-.transport-icon {
-    color: #4c9aff;
-}
-
-/* barras */
-.bar-green {
-    background-color: var(--c11);
-}
-
-.bar-blue {
-    background-color: var(--c12);
-}
-
-.bar-yellow {
-    background-color: var(--c10);
-}
-
-.bar-orange {
-    background-color: var(--c9);
-}
-
-.bar-red {
-    background-color: var(--c8);
-    color: var(--c7);
-}
-
-.bar-lilac {
-    background-color: var(--c13);
-    color: var(--c7);
-}
-
-/* textos */
-.text-red {
-    color: var(--c8);
-}
-
-.text-sky {
-    color: var(--c12);
-}
-
-.text-lime {
-    color: var(--c11);
-}
-
-/* ==================== FAQ ==================== */
-
-/* Tabs */
-
-.nav-px .nav-link {
-    background-color: var(--c7);
-    color: var(--c0);
-
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 9px;
-    line-height: 1.6;
-    text-transform: uppercase;
-
-    border: 0;
-
-    box-shadow:
-        -3px 0 0 0 var(--c0),
-        3px 0 0 0 var(--c0),
-        0 -3px 0 0 var(--c0),
-        0 3px 0 0 var(--c0),
-        6px 6px 0 0 var(--c0);
-}
-
-.nav-px .nav-link:hover {
-    background-color: var(--c10);
-    color: var(--c0);
-}
-
-.nav-px .nav-link.active {
-    background-color: var(--c12);
-    color: var(--c0);
-}
-
-.nav-px .nav-link .bi {
-    font-size: 14px;
-}
-
-/* Accordion */
-
-/* ==================== Accordion ==================== */
-
-.accordion-px {
-    --bs-accordion-bg: var(--c7);
-    --bs-accordion-color: var(--c0);
-    --bs-accordion-border-width: 0;
-    --bs-accordion-btn-bg: var(--c7);
-    --bs-accordion-btn-color: var(--c0);
-    --bs-accordion-active-bg: var(--c10);
-    --bs-accordion-active-color: var(--c0);
-    --bs-accordion-btn-focus-box-shadow: none;
-}
-
-.accordion-px .accordion-item {
-    border: 0;
-    background-color: var(--c7);
-
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        12px 12px 0 0 var(--c0);
-
-    margin-bottom: 28px;
-}
-
-.accordion-px .accordion-button {
-    min-height: 90px;
-
-    background-color: var(--c7);
-
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 9px;
-    line-height: 1.8;
-    text-transform: uppercase;
-}
-
-.accordion-px .accordion-button:not(.collapsed) {
-
-    background-color: var(--c10);
-    color: var(--c0);
-
-}
-
-.accordion-px .accordion-button .bi {
-    color: var(--c8);
-}
-
-.accordion-px .accordion-collapse {
-    background-color: var(--c7);
-}
-
-.accordion-px .accordion-body {
-
-    background-color: var(--c7);
-    color: var(--c0);
-
-    font-family: "VT323", "Courier New", monospace;
-    font-size: 24px;
-    line-height: 1.5;
-
-    padding: 2rem;
-}
-
-.accordion-px .accordion-button:focus-visible {
-    outline: 2px dashed var(--c12);
-    outline-offset: -6px;
-}
-
-.nav-px .nav-link {
-    min-width: 180px;
-}
-
-/* ======================= Help Desk ====================== */
-
-.faq-helpdesk {
-    position: sticky;
-    top: 140px;
-}
-
-.helpdesk-screen {
-    min-height: 320px;
-}
-
-.helpdesk-screen p {
-    font-family: "VT323", "Courier New", monospace;
-    font-size: 26px;
-    line-height: 1.6;
-}
-
-.helpdesk-screen p:last-child {
-    margin-bottom: 0;
-}
-
-@media (min-width: 992px) {
-
-    .faq-helpdesk {
-        position: sticky;
-        top: 140px;
-        width: 100%;
-    }
-
-}
-
-/* xx==xx==xx==xx==xx== (IGOR - HERO) xx==xx==xx==xx==xx== */
-
-/* xx==xx==xx==xx==xx== (IGOR - Atalhos) xx==xx==xx==xx==xx== */
-
-
-
-/* xx==xx==xx==xx==xx==xx== (IGOR) xx==xx==xx==xx==xx==xx== */
-
-
-/* ==================== (JOÃO) =================== */
-    /* CSS do joão aqui */
-    /* ===== FOOTER ===== */
-
-/* Classe para texto mais compacto no footer */
-.extra-small {
-    font-size: 0.75rem;
-    line-height: 1.2;
-}
-
-.pixel-footer {
-    background-color: #f7f7f9;
-    border-top: 3px solid var(--c0);
-}
-
-/* Cartões mais finos e proporcionais */
-.pixel-card {
-    background-color: #ffffff;
-    border: 2px solid var(--c0);
-    box-shadow: 3px 3px 0px var(--c0);
-    border-radius: 6px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.pixel-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0px var(--c0);
-}
-
-.highlight-card {
-    background-color: #fffde6;
-}
-
-.btn-pixel {
-    background-color: #ffe600;
-    color: var(--c0);
-    border: 2px solid var(--c0);
-    box-shadow: 2px 2px 0px var(--c0);
-    border-radius: 4px;
-    transition: transform 0.15s ease;
-}
-
-.btn-pixel:hover {
-    background-color: #1a1a1a;
-    color: #ffffff;
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0px var(--c0);
-}
-
-/* ==========================================================================
-   2. BOTÃO FLUTUANTE & MODAL DO FORMULÁRIO DE CONTACTO
-   ========================================================================== */
-
-/* botao do envelope colado a direita */
-/* a sombra em degrau vai para a esquerda para nao ficar fora do ecra */
-.btn-contact,
-.btn-contact:hover,
-.btn-contact:focus-visible {
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        -8px 8px 0 0 var(--c0);
-}
-/* ao clicar afunda para a esquerda */
-.btn-contact:active {
-    box-shadow:
-        -4px 0 0 0 var(--c0),
-        0 -4px 0 0 var(--c0),
-        0 4px 0 0 var(--c0),
-        -4px 4px 0 0 var(--c0);
-    transform: translate(-4px, 4px);
-}
-
-/* Personalização e foco dos campos do formulário de contacto */
-.contact-form .form-control,
-.contact-form .form-select,
-.contact-modal .form-control,
-.contact-modal .form-select {
-    border-radius: 6px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/*CORREÇÃO DO SALTO DA PÁGINA (BOOTSTRAP MODAL FIX) */
-
-body.modal-open {
-    padding-right: 0 !important;
-    overflow: auto !important;
-}
-
-
-/* xx==xx==xx==xx==xx== (JOÃO) xx==xx==xx==xx==xx== */
-
-/* ===== TIPOGRAFIA RETRO (tokens globais) =====  */
-
-.pixel-footer,
-.contact-modal,
-.contact-form,
-.pixel-card,
-.pixel-card h6,
-.pixel-card p,
-.pixel-card span,
-.pixel-card div,
-.pixel-card label,
-.pixel-card input,
-.pixel-card select,
-.pixel-card textarea {
-    font-family: var(--font-body);
-    letter-spacing: 0.5px;
-}
-
-.contact-modal .modal-title,
-.contact-modal .form-label,
-.contact-modal .form-control,
-.contact-modal .form-select,
-.contact-modal .btn {
-    font-family: var(--font-body);
-}
-
-.btn-pixel,
-.position-fixed button {
-    font-family: var(--font-pixel);
-}
-
 /* ==================== (DANIEL) =================== */
-/* area de cliente so no main do client.html (body com a classe pagina-cliente) */
-/* o header e o footer ficam iguais aos das outras paginas */
-/* where filtra a pagina sem tornar as regras mais fortes */
-/* fica no fim para ganhar como quando estava em ficheiros proprios */
+/* área de cliente só no main do client.html (body com a classe
+   pagina-cliente). O header e o footer ficam iguais às das outras
+   páginas. O :where filtra a página sem tornar as regras mais fortes.
+   Fica no fim para ganhar como quando estava em ficheiros próprios. */
 
 /* letra base do main (antes vinha do body) */
 :where(.client-page) main {
@@ -1204,7 +196,7 @@ body.modal-open {
      itens e de pedidos, zona das fotos e mensagens dos formulários.
 
    Depende de:
-     base.css (variáveis --c0…--c15, --px, --font-pixel e componentes
+     tokens.css (variáveis --c0…--c15, --px, --font-pixel e componentes
      "px-"). Carregar DEPOIS dele.
 
    Usado por:
@@ -1229,7 +221,6 @@ body.modal-open {
     10. Mensagens dos formulários
    ========================================================= */
 
-
 /* =========================================================
    1. TÍTULO DA PÁGINA
    ========================================================= */
@@ -1242,12 +233,10 @@ body.modal-open {
     text-transform: uppercase;
 }
 
-
-
 /* =========================================================
    2. SEPARADORES (TABS)
    Estilo dos botões ".nav-pills.nav-px" (Entrar, Criar conta, …).
-   O contorno de pixel vem de base.css (secção "Forma").
+   O contorno de pixel vem de global.css (secção "Forma").
    ========================================================= */
 :where(.client-page main) .nav-px .nav-link {
     --px: 3px;
@@ -1278,7 +267,6 @@ body.modal-open {
     font-size: 14px;
 }
 
-
 /* =========================================================
    3. FICHA DO UTILIZADOR
    ========================================================= */
@@ -1287,7 +275,6 @@ body.modal-open {
 :where(.client-page main) .profile-value {
     font-size: 14px;
 }
-
 
 /* =========================================================
    4. BARRA DE XP
@@ -1307,10 +294,10 @@ body.modal-open {
     background-image: repeating-linear-gradient(90deg, var(--c11) 0 12px, var(--c3) 12px 16px);
 }
 
-
 /* =========================================================
    5. MINIATURAS (avatar e itens)
-   Quadrado com ícone. Cor com ".art-*"; tamanho grande com ".thumb-lg".
+   Quadrado com ícone. Cor com ".art-*"; tamanho grande com
+   ".thumb-lg".
    Uso: <span class="px-thumb art-pink"><i class="bi bi-puzzle"></i></span>
    ========================================================= */
 :where(.client-page main) .px-thumb {
@@ -1351,7 +338,6 @@ body.modal-open {
     color: var(--c7);
 }
 
-
 /* =========================================================
    6. TEXTO DE LISTAS
    ========================================================= */
@@ -1381,7 +367,6 @@ body.modal-open {
     color: var(--c8);
 }
 
-
 /* =========================================================
    7. LISTA VAZIA
    Mensagem mostrada por items.js quando não há itens.
@@ -1394,7 +379,6 @@ body.modal-open {
     font-size: 40px;
     color: var(--c6);
 }
-
 
 /* =========================================================
    8. DETALHES DE UM PEDIDO
@@ -1410,7 +394,6 @@ body.modal-open {
 :where(.client-page main) .order-details ul {
     font-size: 18px;
 }
-
 
 /* =========================================================
    9. ZONA DAS FOTOS
@@ -1432,7 +415,6 @@ body.modal-open {
 :where(.client-page main) .px-dropzone:hover {
     background: var(--c10);
 }
-
 
 /* =========================================================
    10. MENSAGENS DOS FORMULÁRIOS
@@ -1462,7 +444,8 @@ body.modal-open {
 
    Usado por:
      client.html (e qualquer página que queira o mesmo estilo).
-     Os estilos específicos da área do cliente estão em client.css.
+     Os estilos específicos da área do cliente estão nesta secção
+     de style.css.
 
    Convenções:
      - Prefixo "px-" / "btn-px" → componentes da identidade pixel.
@@ -1481,7 +464,6 @@ body.modal-open {
      9. Etiquetas (badges)
     10. Formulários e validação
    ========================================================= */
-
 
 /* =========================================================
    1. TOKENS
@@ -1513,12 +495,12 @@ body.modal-open {
     --bs-form-valid-border-color: var(--c3);
 }
 
-
 /* =========================================================
    2. RESET E FUNDO
    ========================================================= */
 
-/* Nenhum canto arredondado, em lado nenhum (especificidade superior à do Bootstrap). */
+/* Nenhum canto arredondado, em lado nenhum (especificidade superior
+   à do Bootstrap). */
 .client-page main *,
 .client-page main *::before,
 .client-page main *::after {
@@ -1531,13 +513,12 @@ body.modal-open {
     color: var(--c0);
 }
 
-
-
 /* =========================================================
    3. TIPOGRAFIA
    ========================================================= */
 
-/* Títulos e ".font-pixel": letra pixel, maiúsculas, quebra de palavras longas. */
+/* Títulos e ".font-pixel": letra pixel, maiúsculas, quebra de
+   palavras longas. */
 :where(.client-page main) h1,
 :where(.client-page main) h2,
 :where(.client-page main) h3,
@@ -1557,7 +538,8 @@ body.modal-open {
     overflow-wrap: anywhere;
 }
 
-/* Tamanhos fluidos: crescem com a largura do ecrã, entre um mínimo e um máximo. */
+/* Tamanhos fluidos: crescem com a largura do ecrã, entre um mínimo
+   e um máximo. */
 :where(.client-page main) .h1 {
     font-size: clamp(17px, 4vw, 28px);
 }
@@ -1606,7 +588,6 @@ body.modal-open {
     color: var(--c14);
 }
 
-
 /* =========================================================
    4. FORMA: contorno de pixel + sombra em degrau
    O "contorno" é feito só com box-shadow (quatro sombras de
@@ -1643,7 +624,6 @@ body.modal-open {
         var(--drop) var(--drop) 0 0 var(--shadow);
 }
 
-
 /* =========================================================
    5. JANELAS
    Caixa de conteúdo com uma barra de título colorida, como uma
@@ -1662,7 +642,8 @@ body.modal-open {
     color: var(--c0);
 }
 
-/* Barra de título (azul por defeito; use ".bar-*" para outras cores). */
+/* Barra de título (azul por defeito; use ".bar-*" para outras
+   cores). */
 :where(.client-page main) .px-window-bar {
     background: var(--c12);
     color: var(--c0);
@@ -1672,7 +653,8 @@ body.modal-open {
     border-bottom: var(--px) solid var(--c0);
 }
 
-/* Título dentro da barra: o ".h6" do Bootstrap usa rem, aqui fica em px. */
+/* Título dentro da barra: o ".h6" do Bootstrap usa rem, aqui fica
+   em px. */
 :where(.client-page main) .px-window-bar .h6 {
     font-size: 10px;
     line-height: 1.6;
@@ -1732,17 +714,17 @@ body.modal-open {
     color: var(--c0);
 }
 
-
 /* =========================================================
    6. BOTÕES
    Uso: <button class="btn btn-px btn-px-blue btn-lg">...</button>
 
    Tamanhos: ".btn-sm" e ".btn-lg" (do Bootstrap, redefinidos aqui).
-   Cores: ".btn-px-red", ".btn-px-green", ".btn-px-blue", ".btn-px-yellow".
-   Sem cor, o botão fica creme.
+   Cores: ".btn-px-red", ".btn-px-green", ".btn-px-blue",
+   ".btn-px-yellow". Sem cor, o botão fica creme.
    ========================================================= */
 
-/* Botão base: configura as variáveis do Bootstrap para o estilo pixel. */
+/* Botão base: configura as variáveis do Bootstrap para o estilo
+   pixel. */
 :where(.client-page main) .btn-px {
     --drop: calc(var(--px) * 2);
     --bs-btn-font-family: var(--font-pixel);
@@ -1826,7 +808,6 @@ body.modal-open {
     --bs-btn-active-color: var(--c7);
 }
 
-
 /* =========================================================
    7. ESTRELAS DE ESTADO
    Estrelas que indicam o estado de um item (como novo, bom, usado).
@@ -1836,7 +817,6 @@ body.modal-open {
     color: var(--c9);
     font-size: 14px;
 }
-
 
 /* =========================================================
    8. LINHAS DE LISTA
@@ -1850,7 +830,6 @@ body.modal-open {
 :where(.client-page main) .px-row:last-child {
     border-bottom: 0;
 }
-
 
 /* =========================================================
    9. ETIQUETAS (BADGES)
@@ -1889,7 +868,6 @@ body.modal-open {
     color: var(--c5);
 }
 
-
 /* =========================================================
    10. FORMULÁRIOS E VALIDAÇÃO
    ========================================================= */
@@ -1927,7 +905,8 @@ body.modal-open {
 }
 
 /* Estados de validação (classes aplicadas por validation.js):
-   o contorno de pixel muda de cor (vermelho = inválido, verde = válido). */
+   o contorno de pixel muda de cor (vermelho = inválido, verde =
+   válido). */
 :where(.client-page main) .form-control.is-invalid,
 :where(.client-page main) .form-control.is-invalid:focus,
 :where(.client-page main) .form-select.is-invalid,
@@ -1942,7 +921,8 @@ body.modal-open {
     --line: var(--c3);
 }
 
-/* Repete o box-shadow em :focus porque o Bootstrap o substitui nesse estado. */
+/* Repete o box-shadow em :focus porque o Bootstrap o substitui
+   nesse estado. */
 :where(.client-page main) .form-control.is-invalid:focus,
 :where(.client-page main) .form-control.is-valid:focus,
 :where(.client-page main) .form-select.is-invalid:focus,

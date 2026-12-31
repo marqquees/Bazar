@@ -1,0 +1,161 @@
+/* =========================================================
+   SOBRE — estilos da página about.html
+   ========================================================= */
+
+/*SOBRE*/
+
+.stage-num {
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    line-height: 1.8;
+    text-transform: uppercase;
+    color: var(--c10);
+}
+
+/* nos cartões claros o amarelo não se lê */
+.px-tile .stage-num {
+    color: var(--c2);
+}
+
+/* TÍTULOS DE SECÇÃO*/
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    line-height: 1.6;
+    text-transform: uppercase;
+
+    color: var(--c7);
+}
+
+@media (min-width: 768px) {
+    .section-title {
+        font-size: 19px;
+    }
+}
+
+/* HISTÓRIA*/
+
+.screen-icon {
+    font-size: 72px;
+}
+
+/* POWER-UPS */
+
+.tile-icon {
+    font-size: 60px;
+}
+
+.tile-sm {
+    font-size: 40px;
+}
+
+.tile-blue   { color: var(--c12); }
+.tile-green  { color: var(--c11); }
+.tile-pink   { color: var(--c14); }
+.tile-orange { color: var(--c9); }
+
+/* TÍTULOS NOS CARTÕES*/
+
+.px-tile h3 {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+    .px-tile h3 {
+        font-size: 12px;
+    }
+}
+
+/* EQUIPA*/
+
+.avatar-px {
+    width: 96px;
+    height: 96px;
+
+    color: var(--c7);
+    font-size: 48px;
+
+    border: 4px solid var(--c0);
+
+    box-shadow:
+        -4px 0 0 0 var(--c0),
+        4px 0 0 0 var(--c0),
+        0 -4px 0 0 var(--c0),
+        0 4px 0 0 var(--c0),
+        8px 8px 0 0 var(--c0);
+}
+
+.avatar-lilac {
+    background-color: var(--c13);
+}
+
+.badge-leader {
+    display: inline-block;
+
+    background-color: var(--c10);
+    color: var(--c0);
+
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    line-height: 1.4;
+
+    padding: 6px 8px;
+
+    box-shadow:
+        -2px 0 0 0 var(--c0),
+        2px 0 0 0 var(--c0),
+        0 -2px 0 0 var(--c0),
+        0 2px 0 0 var(--c0),
+        2px 2px 0 0 var(--c0);
+}
+
+.team-role {
+    color: var(--c5);
+}
+
+/* Garante que o container do avatar não deixa a imagem sair fora das bordas */
+.avatar-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Estilo para a imagem do avatar */
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a foto preenche o quadrado sem distorcer */
+    object-position: center top; /* Foca a imagem no rosto/cabeça */
+    display: block;
+
+    /* SEGURANÇA RETRO: evita que o browser desfure a pixel art ao redimensionar */
+    image-rendering: pixelated;
+    image-rendering: -moz-pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ESTATÍSTICAS*/
+
+.stat-number {
+    font-family: var(--font-pixel);
+    font-size: 18px;
+
+    color: var(--c10);
+
+    text-shadow:
+        2px 2px 0 var(--c8),
+        4px 4px 0 var(--c0);
+}
+
+@media (min-width: 768px) {
+    .stat-number {
+        font-size: 24px;
+    }
+}

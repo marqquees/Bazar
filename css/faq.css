@@ -1,0 +1,145 @@
+/* =========================================================
+   FAQ — estilos da página faq.html
+   ========================================================= */
+
+/* Tabs */
+
+.nav-px .nav-link {
+    background-color: var(--c7);
+    color: var(--c0);
+
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    line-height: 1.6;
+    text-transform: uppercase;
+
+    border: 0;
+
+    box-shadow:
+        -3px 0 0 0 var(--c0),
+        3px 0 0 0 var(--c0),
+        0 -3px 0 0 var(--c0),
+        0 3px 0 0 var(--c0),
+        6px 6px 0 0 var(--c0);
+}
+
+.nav-px .nav-link:hover {
+    background-color: var(--c10);
+    color: var(--c0);
+}
+
+.nav-px .nav-link.active {
+    background-color: var(--c12);
+    color: var(--c0);
+}
+
+.nav-px .nav-link .bi {
+    font-size: 14px;
+}
+
+/* Accordion */
+
+/* ==================== Accordion ==================== */
+
+.accordion-px {
+    --bs-accordion-bg: var(--c7);
+    --bs-accordion-color: var(--c0);
+    --bs-accordion-border-width: 0;
+    --bs-accordion-btn-bg: var(--c7);
+    --bs-accordion-btn-color: var(--c0);
+    --bs-accordion-active-bg: var(--c10);
+    --bs-accordion-active-color: var(--c0);
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+
+.accordion-px .accordion-item {
+    border: 0;
+    background-color: var(--c7);
+
+    box-shadow:
+        -4px 0 0 0 var(--c0),
+        4px 0 0 0 var(--c0),
+        0 -4px 0 0 var(--c0),
+        0 4px 0 0 var(--c0),
+        12px 12px 0 0 var(--c0);
+
+    margin-bottom: 28px;
+}
+
+.accordion-px .accordion-button {
+    min-height: 90px;
+
+    background-color: var(--c7);
+
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.accordion-px .accordion-button:not(.collapsed) {
+
+    background-color: var(--c10);
+    color: var(--c0);
+
+}
+
+.accordion-px .accordion-button .bi {
+    color: var(--c8);
+}
+
+.accordion-px .accordion-collapse {
+    background-color: var(--c7);
+}
+
+.accordion-px .accordion-body {
+
+    background-color: var(--c7);
+    color: var(--c0);
+
+    font-family: var(--font-body);
+    font-size: 24px;
+    line-height: 1.5;
+
+    padding: 2rem;
+}
+
+.accordion-px .accordion-button:focus-visible {
+    outline: 2px dashed var(--c12);
+    outline-offset: -6px;
+}
+
+.nav-px .nav-link {
+    min-width: 180px;
+}
+
+/* ======================= Help Desk ====================== */
+
+.faq-helpdesk {
+    position: sticky;
+    top: 140px;
+}
+
+.helpdesk-screen {
+    min-height: 320px;
+}
+
+.helpdesk-screen p {
+    font-family: var(--font-body);
+    font-size: 26px;
+    line-height: 1.6;
+}
+
+.helpdesk-screen p:last-child {
+    margin-bottom: 0;
+}
+
+@media (min-width: 992px) {
+
+    .faq-helpdesk {
+        position: sticky;
+        top: 140px;
+        width: 100%;
+    }
+
+}
