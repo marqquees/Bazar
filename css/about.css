@@ -1,8 +1,31 @@
 /* =========================================================
-   SOBRE — estilos da página about.html
-   ========================================================= */
+   ABOUT.CSS — Estilos da página Sobre
+   =========================================================
+   Propósito:
+     Estilos da página about.html: número de estágio, títulos de
+     secção, ícones de história, power-ups, títulos nos cartões,
+     equipa, avatar e estatísticas.
 
-/*SOBRE*/
+   Depende de:
+     tokens.css (variáveis --c0 a --c15, --font-pixel, --font-body,
+     --px). Carregar DEPOIS dele.
+
+   Usado por:
+     about.html (através de style.css).
+
+   Convenções:
+     - Comentários em português europeu.
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Número de estágio
+     2. Títulos de secção
+     3. História (screen-icon)
+     4. Power-ups (tile-icon, tile-sm, cores)
+     5. Títulos nos cartões
+     6. Equipa (avatar, badge-líder, papel da equipa)
+     7. Estatísticas
+   ========================================================= */
 
 .stage-num {
     font-family: var(--font-pixel);
@@ -17,7 +40,7 @@
     color: var(--c2);
 }
 
-/* TÍTULOS DE SECÇÃO*/
+/* Títulos de secção */
 
 .section-title {
     display: flex;
@@ -38,13 +61,13 @@
     }
 }
 
-/* HISTÓRIA*/
+/* História */
 
 .screen-icon {
     font-size: 72px;
 }
 
-/* POWER-UPS */
+/* Power-ups */
 
 .tile-icon {
     font-size: 60px;
@@ -59,7 +82,7 @@
 .tile-pink   { color: var(--c14); }
 .tile-orange { color: var(--c9); }
 
-/* TÍTULOS NOS CARTÕES*/
+/* Títulos nos cartões */
 
 .px-tile h3 {
     font-family: var(--font-pixel);
@@ -74,7 +97,7 @@
     }
 }
 
-/* EQUIPA*/
+/* Equipa */
 
 .avatar-px {
     width: 96px;
@@ -141,7 +164,7 @@
     image-rendering: crisp-edges;
 }
 
-/* ESTATÍSTICAS*/
+/* Estatísticas */
 
 .stat-number {
     font-family: var(--font-pixel);

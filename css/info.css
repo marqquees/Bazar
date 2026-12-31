@@ -1,22 +1,44 @@
 /* =========================================================
-   INFO — estilos da página info.html
+   INFO.CSS — Estilos da página Info
+   =========================================================
+   Propósito:
+     Estilos da página info.html: caixas de informação, listas
+     COMO COMPRAR / COMO VENDER, estado dos artigos, entregas,
+     barras de cor e textos de estado.
+
+   Depende de:
+     tokens.css (variáveis --c0 a --c15, --font-pixel, --font-body,
+     --px). Carregar DEPOIS dele.
+
+   Usado por:
+     info.html (através de style.css).
+
+   Convenções:
+     - Comentários em português europeu.
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Caixas de informação (info-box)
+     2. Lista COMO COMPRAR / COMO VENDER (info-list)
+     3. Estado dos artigos e entregas (item-status, info-entrega)
+     4. Estrelas e ícones
+     5. Barras de cor (bar-*)
+     6. Textos de estado (text-*)
    ========================================================= */
 
-/* tamanho das caixas */
+/* Tamanho das caixas */
 .info-box {
     min-height: 250px;
 }
 
-/* lista COMO COMPRAR / COMO VENDER */
+/* Lista COMO COMPRAR / COMO VENDER */
 .info-list {
     font-family: var(--font-pixel);
     font-size: 9px;
     line-height: 2;
 }
 
-/* ==========================================
-   ESTADO DOS ARTIGOS + ENTREGAS
-   ========================================== */
+/* Estado dos artigos e entregas */
 
 .item-status,
 .info-entrega {
@@ -60,7 +82,8 @@
     margin-bottom: 0;
 }
 
-/* estrelas */
+/* Estrelas e ícones */
+
 .stars .bi {
     color: var(--c9);
     font-size: 18px;
@@ -88,7 +111,8 @@
     color: #4c9aff;
 }
 
-/* barras */
+/* Barras de cor */
+
 .bar-green {
     background-color: var(--c11);
 }
@@ -115,7 +139,8 @@
     color: var(--c7);
 }
 
-/* textos */
+/* Textos de estado */
+
 .text-red {
     color: var(--c8);
 }

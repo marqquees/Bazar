@@ -1,9 +1,35 @@
 /* =========================================================
-   CATÁLOGO — estilos da página catalogue.html e componentes
+   CATALOGUE.CSS — Estilos da página de catálogo e componentes
    de produtos (usados também em index.html e nas cards)
+   =========================================================
+   Propósito:
+     Estilos da página catalogue.html: lista de produtos, filtros,
+     carrinho lateral, paginação e componentes de produto (cards,
+     etiquetas, cores de fundo).
+
+   Depende de:
+     tokens.css (variáveis --c0 a --c15, --font-pixel, --font-body,
+     --px). Carregar DEPOIS dele.
+
+   Usado por:
+     catalogue.html e index.html (através de style.css).
+
+   Convenções:
+     - Comentários em português europeu.
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Contador do carrinho
+     2. Catálogo (base, formulários, filtros)
+     3. Menu dos filtros e checkbox
+     4. Slider do preço e títulos
+     5. Carrinho e detalhes do produto
+     6. Cartão do produto e cores de fundo
+     7. Etiquetas, preços e carrinho vazio
+     8. Paginação e carrinho lateral
    ========================================================= */
 
-/* contador do carrinho */
+/* Contador do carrinho */
 .px-count {
     background-color: var(--c8);
     color: var(--c7);
@@ -15,7 +41,7 @@
 /* contador some quando o carrinho está vazio */
 .px-count:empty { display: none; }
 
-/* ----- catálogo ----- */
+/* Base do catálogo */
 .catalogue {
     font-family: var(--font-body);
     font-size: 21px;
@@ -239,7 +265,7 @@
 .catalogue .btn-px.no-cart,
 .catalogue .btn-px.no-cart:hover { background-color: var(--c6); color: var(--c0); }
 
-/* ----- nada encontrado ----- */
+/* Nada encontrado */
 .catalogue .catalogue-empty {
     background-color: var(--c0);
     color: var(--c7);
@@ -248,7 +274,7 @@
 .catalogue .catalogue-empty > .bi { font-size: 48px; color: var(--c10); } /* só o ícone grande */
 .catalogue .catalogue-empty .text-mini { color: var(--c10); }
 
-/* ----- paginação ----- */
+/* Paginação */
 .catalogue .page-px .page-link {
     background-color: var(--c7);
     color: var(--c0);
@@ -267,7 +293,7 @@
 .catalogue .page-px .active > .page-link { background-color: var(--c8); color: var(--c7); }
 .catalogue .page-px .disabled > .page-link { background-color: var(--c6); color: var(--c5); }
 
-/* ----- carrinho lateral ----- */
+/* Carrinho lateral */
 .catalogue .px-thumb {
     width: 48px;
     height: 48px;

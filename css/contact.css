@@ -1,6 +1,29 @@
 /* =========================================================
-   CONTACTO — estilos da página contact.html e do modal de
-   contacto partilhado (injetado por js/layout.js)
+   CONTACT.CSS — Estilos da página de contacto
+   =========================================================
+   Propósito:
+     Estilos da página contact.html: formulário de contacto, cartões
+     informativos (localização, horário, email), botão retro de envio
+     e rodapé.
+
+   Depende de:
+     tokens.css (variáveis --c0 a --c15, --font-pixel, --font-body,
+     --px). Carregar DEPOIS dele.
+
+   Usado por:
+     contact.html e js/layout.js (modal de contacto injetado).
+
+   Convenções:
+     - Comentários em português europeu.
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Cartões (pixel-card, highlight-card)
+     2. Botões (btn-pixel, btn-contact)
+     3. Campos do formulário (contact-form)
+     4. Correção do salto da página (modal Bootstrap)
+     5. Tipografia retro
+     6. Utilitário de texto compacto e rodapé
    ========================================================= */
 
 /* Cartões mais finos e proporcionais (usados nos cartões informativos
@@ -75,7 +98,7 @@ body.modal-open {
     overflow: auto !important;
 }
 
-/* ===== TIPOGRAFIA RETRO (tokens globais) =====  */
+/* Tipografia retro aplicada aos componentes de contacto */
 .pixel-footer,
 .contact-modal,
 .contact-form,

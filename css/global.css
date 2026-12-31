@@ -1,5 +1,29 @@
 /* =========================================================
-   GLOBAL — estilos partilhados por todas as páginas
+   GLOBAL.CSS — Estilos partilhados por todas as páginas
+   =========================================================
+   Propósito:
+     Estilos globais que se aplicam a todas as páginas: barra de
+     scroll, corpo, HUD, navbar, logótipo, botões partilhados e
+     títulos de secção.
+
+   Depende de:
+     tokens.css (variáveis --c0 a --c15, --font-pixel, --font-body,
+     --px). Carregar DEPOIS dele.
+
+   Usado por:
+     Todas as sete páginas HTML (através de style.css).
+
+   Convenções:
+     - Comentários em português europeu.
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Contentores de partials
+     2. Barra de scroll e corpo
+     3. Título principal
+     4. HUD
+     5. Navbar e logótipo
+     6. Botão base (btn-px) e variantes
    ========================================================= */
 
 /* Contentores de partials partilhados (js/layout.js) não alteram o layout. */
@@ -7,8 +31,8 @@
     display: contents;
 }
 
-/* barra de scroll sempre visível, assim as páginas curtas e as longas
-   têm a mesma largura e o site não "salta" ao mudar de página */
+/* Barra de scroll sempre visível, assim as páginas curtas e as longas
+   têm a mesma largura e o site não "salta" ao mudar de página. */
 html {
     overflow-y: scroll;
 }
@@ -21,7 +45,7 @@ body {
     background-size: 32px 32px;
 }
 
-/* título principal */
+/* Título principal da página, com letra pixel e sombra proeminente. */
 h1 {
     font-family: var(--font-pixel);
     font-size: 17px;

@@ -1,5 +1,25 @@
 /* =========================================================
-   FAQ — estilos da página faq.html
+   FAQ.CSS — Estilos da página FAQ
+   =========================================================
+   Propósito:
+     Estilos da página faq.html: separadores (tabs), accordion
+     (perguntas e respostas) e help desk.
+
+   Depende de:
+     tokens.css (variáveis --c0 a --c15, --font-pixel, --font-body,
+     --px). Carregar DEPOIS dele.
+
+   Usado por:
+     faq.html (através de style.css).
+
+   Convenções:
+     - Comentários em português europeu.
+     - Nomes de classes em inglês; textos visíveis em português.
+
+   Índice:
+     1. Tabs (separadores)
+     2. Accordion (perguntas e respostas)
+     3. Help Desk
    ========================================================= */
 
 /* Tabs */
@@ -38,8 +58,6 @@
 }
 
 /* Accordion */
-
-/* ==================== Accordion ==================== */
 
 .accordion-px {
     --bs-accordion-bg: var(--c7);
@@ -113,7 +131,7 @@
     min-width: 180px;
 }
 
-/* ======================= Help Desk ====================== */
+/* Help Desk */
 
 .faq-helpdesk {
     position: sticky;
