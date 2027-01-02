@@ -29,8 +29,7 @@
 
 ## Current status
 
-- Latest commit on `main`: `6588bb0` (`docs: add project state and register it in OpenCode config`).
-- Branch `refactor/layout-cleanup` contains the layout refactoring (33 commits on top of `main`, latest `fc259f1`). It is not merged into `main` yet and has not been pushed to `origin`.
+- The layout refactoring branch `refactor/layout-cleanup` was merged into `main` and pushed to `origin`. The branch was then deleted.
 - Shared CSS components (`.px-badge`, `.px-thumb`, `.art-*`, `.price`, `.product-meta`, `.icon-link-px`, `.stage-num`) live once in `css/global.css`, section 8. The customer-area status badges now use the pixel style.
 - Every CSS module has a numbered index whose entries match the section banners in the file. `css/style.css` lists the modules by file name.
 - Known open point: the "Líder" badge on `about.html` still uses the single-use `.badge-leader` class. `global.css` defines it as an alias of `.px-badge`; the HTML change is deferred to the future HTML task.
