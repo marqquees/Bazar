@@ -1,5 +1,5 @@
 /* =========================================================
-   INFO.CSS — Estilos da página Info
+   INFO — estilos da página Info
    =========================================================
    Propósito:
      Estilos da página info.html: caixas de informação, listas
@@ -42,7 +42,8 @@
 
 .item-status,
 .info-entrega {
-    min-height: 105px; /* garante a mesma altura por linha */
+    min-height: 105px;
+    /* garante a mesma altura por linha */
     padding: 20px 0;
     border-bottom: 4px dashed var(--c6);
     align-items: flex-start;
@@ -54,8 +55,8 @@
 }
 
 /* área de texto ocupa o espaço restante */
-.item-status > div,
-.info-entrega > div {
+.item-status>div,
+.info-entrega>div {
     flex: 1;
 }
 
@@ -91,7 +92,8 @@
 
 /* ícones das entregas */
 .info-entrega .tile-icon {
-    width: 60px;      /* reserva espaço semelhante às estrelas */
+    width: 60px;
+    /* reserva espaço semelhante às estrelas */
     min-width: 60px;
     font-size: 30px;
     line-height: 1;
