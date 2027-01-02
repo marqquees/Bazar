@@ -19,46 +19,47 @@
      - Os @import devem vir antes de qualquer regra CSS.
 
    Índice:
-     1. Tokens (variáveis CSS)
-     2. Estilos partilhados por todas as páginas
-     3. Catálogo (produtos, filtros, carrinho lateral, paginação)
-     4. Página de contacto (formulário, cartões informativos, modal)
-     5. Página Sobre (ecrã, equipa, estatísticas, power-ups)
-     6. Página Info (info-box, estado dos artigos, entregas)
-     7. Página FAQ (tabs, accordion, helpdesk)
-     8. Área do Cliente (client.html)
-     9. Regras transversais (hero, componentes pixel)
+      Módulos (por ordem de carregamento):
+        tokens.css     variáveis de cor, tipografia e --px
+        global.css     base, HUD, navbar, botões e componentes partilhados
+        catalogue.css  catálogo, filtros, carrinho e cartões de produto
+        contact.css    página de contacto e modal
+        about.css      página Sobre
+        info.css       página Info
+        faq.css        página FAQ
+        client.css     área do cliente (ver as suas secções no ficheiro)
+      Regras transversais (neste ficheiro):
+        1. Hero (index.html)
+        2. Componentes pixel partilhados
+        3. Carrinho lateral (offcanvas)
    ========================================================= */
 
-/* 1. Tokens (variáveis CSS) */
+/* Módulos importados, por ordem de carregamento (ver o índice acima). */
 @import url("tokens.css");
 
-/* 2. Estilos partilhados por todas as páginas */
 @import url("global.css");
 
-/* 3. Catálogo (produtos, filtros, carrinho lateral, paginação) */
 @import url("catalogue.css");
 
-/* 4. Página de contacto (formulário, cartões informativos, modal) */
 @import url("contact.css");
 
-/* 5. Página Sobre (ecrã, equipa, estatísticas, power-ups) */
 @import url("about.css");
 
-/* 6. Página Info (info-box, estado dos artigos, entregas) */
 @import url("info.css");
 
-/* 7. Página FAQ (tabs, accordion, helpdesk) */
 @import url("faq.css");
 
-/* 8. Área do Cliente (client.html) */
 @import url("client.css");
 
 
 /* =========================================================
-   9. REGRAS TRANSVERSAIS (hero, componentes pixel)
+   REGRAS TRANSVERSAIS (neste ficheiro)
    Regras que não pertencem a nenhum módulo específico e são
    partilhadas por várias páginas.
+   ========================================================= */
+
+/* =========================================================
+   1. HERO (index.html)
    ========================================================= */
 
 /* Componente hero: estilos scope ao próprio bloco, sem classes
@@ -99,6 +100,10 @@
     font-size: 18px;
     flex-shrink: 0;
 }
+
+/* =========================================================
+   2. COMPONENTES PIXEL PARTILHADOS
+   ========================================================= */
 
 /* Componentes pixel partilhados (usados em várias páginas) */
 .font-pixel {
@@ -195,7 +200,9 @@
     transition: transform .15s ease;
 }
 
-/* ----- carrinho lateral ----- */
+/* =========================================================
+   3. CARRINHO LATERAL (OFFCANVAS)
+   ========================================================= */
 .offcanvas.offcanvas-px {
     background-color: var(--c7);
     color: var(--c0);
@@ -208,12 +215,4 @@
 .offcanvas-px .offcanvas-header {
     background-color: var(--c10);
     border-bottom: 4px solid var(--c0);
-}
-
-/* botão verde extra (não coberto pelos btn-px-*) */
-.btn-px-green {
-    --bs-btn-bg: var(--c11);
-    --bs-btn-hover-bg: var(--c10);
-    --bs-btn-active-bg: var(--c3);
-    --bs-btn-active-color: var(--c7);
 }
