@@ -1,5 +1,5 @@
 /* =========================================================
-   CONTACT.CSS — Estilos da página de contacto
+   CONTACT — estilos da página de contacto
    =========================================================
    Propósito:
      Estilos da página contact.html: formulário de contacto, cartões
@@ -73,6 +73,7 @@
         0 4px 0 0 var(--c0),
         -8px 8px 0 0 var(--c0);
 }
+
 /* ao clicar afunda para a esquerda */
 .btn-contact:active {
     box-shadow:
@@ -95,7 +96,7 @@
 /* CORREÇÃO DO SALTO DA PÁGINA (BOOTSTRAP MODAL FIX) */
 body.modal-open {
     padding-right: 0 !important;
-    overflow: auto !important;
+    overflow: auto;
 }
 
 /* Tipografia retro aplicada aos componentes de contacto */
