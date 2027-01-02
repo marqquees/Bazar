@@ -24,12 +24,10 @@
      2. Separadores (tabs)
      3. Ficha do utilizador
      4. Barra de XP
-     5. Miniaturas
-     6. Texto de listas
-     7. Lista vazia
-     8. Detalhes de um pedido
-     9. Zona das fotos
-     10. Mensagens dos formulários
+     5. Lista vazia
+     6. Detalhes de um pedido
+     7. Zona das fotos
+     8. Mensagens dos formulários
    ========================================================= */
 
 /* =========================================================
@@ -38,16 +36,13 @@
 
 /* Etiqueta pequena por cima do título (ex.: "World 1-5"). */
 :where(.client-page main) .stage-num {
-    font-family: var(--font-pixel);
-    font-size: 9px;
     color: var(--c11);
-    text-transform: uppercase;
 }
 
 /* =========================================================
    2. SEPARADORES (TABS)
    Estilo dos botões ".nav-pills.nav-px" (Entrar, Criar conta, …).
-   O contorno de pixel vem de global.css (secção "Forma").
+   O contorno de pixel vem de global.css (global.css, secção 6).
    ========================================================= */
 :where(.client-page main) .nav-px .nav-link {
     --px: 3px;
@@ -105,80 +100,7 @@
 }
 
 /* =========================================================
-   5. MINIATURAS (avatar e itens)
-   Quadrado com ícone. Cor com ".art-*"; tamanho grande com
-   ".thumb-lg".
-   Uso: <span class="px-thumb art-pink"><i class="bi bi-puzzle"></i></span>
-   ========================================================= */
-:where(.client-page main) .px-thumb {
-    width: 48px;
-    height: 48px;
-    background: var(--c12);
-    color: var(--c7);
-    font-size: 26px;
-    box-shadow: 0 0 0 3px var(--c0);
-    text-shadow: 2px 2px 0 var(--c0);
-}
-
-/* Miniatura grande (avatar da ficha). */
-:where(.client-page main) .px-thumb.thumb-lg {
-    width: 80px;
-    height: 80px;
-    font-size: 44px;
-}
-
-/* Cores de fundo + ícone ("art" = ilustração do produto). */
-:where(.client-page main) .art-yellow {
-    background: var(--c10);
-    color: var(--c9);
-}
-
-:where(.client-page main) .art-pink {
-    background: var(--c14);
-    color: var(--c7);
-}
-
-:where(.client-page main) .art-green {
-    background: var(--c11);
-    color: var(--c3);
-}
-
-:where(.client-page main) .art-gray {
-    background: var(--c5);
-    color: var(--c7);
-}
-
-/* =========================================================
-   6. TEXTO DE LISTAS
-   ========================================================= */
-
-/* Linha de detalhe por baixo do nome (data, estado). */
-:where(.client-page main) .product-meta {
-    color: var(--c5);
-    font-size: 18px;
-}
-
-/* Preço em letra pixel vermelha. */
-:where(.client-page main) .price {
-    font-family: var(--font-pixel);
-    font-size: 13px;
-    color: var(--c8);
-}
-
-/* Botão só com ícone (apagar, editar) — sem fundo nem contorno. */
-:where(.client-page main) .icon-link-px {
-    color: var(--c0);
-    font-size: 19px;
-    background: none;
-    border: 0;
-}
-
-:where(.client-page main) .icon-link-px:hover {
-    color: var(--c8);
-}
-
-/* =========================================================
-   7. LISTA VAZIA
+   5. LISTA VAZIA
    Mensagem mostrada por items.js quando não há itens.
    ========================================================= */
 :where(.client-page main) .empty-list {
@@ -191,7 +113,7 @@
 }
 
 /* =========================================================
-   8. DETALHES DE UM PEDIDO
+   6. DETALHES DE UM PEDIDO
    Elemento <details> que abre e fecha com os itens comprados
    (criado por orders.js).
    ========================================================= */
@@ -206,7 +128,7 @@
 }
 
 /* =========================================================
-   9. ZONA DAS FOTOS
+   7. ZONA DAS FOTOS
    Área clicável para escolher ficheiros (formulário "Vender item").
    Uso: <label class="px-dropzone" for="sellPhotos">…</label>
    ========================================================= */
@@ -227,7 +149,7 @@
 }
 
 /* =========================================================
-   10. MENSAGENS DOS FORMULÁRIOS
+   8. MENSAGENS DOS FORMULÁRIOS
    Resultado geral de um formulário, escrito por JB.showMessage()
    (utils.js): verde para sucesso, vermelho para erro.
    ========================================================= */
