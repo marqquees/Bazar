@@ -18,7 +18,7 @@
      - Nomes de classes em inglês; textos visíveis em português.
 
    Índice:
-     1. Número de estágio
+     1. Etiqueta nos cartões claros
      2. Títulos de secção
      3. História (screen-icon)
      4. Power-ups (tile-icon, tile-sm, cores)
@@ -27,20 +27,18 @@
      7. Estatísticas
    ========================================================= */
 
-.stage-num {
-    font-family: var(--font-pixel);
-    font-size: 9px;
-    line-height: 1.8;
-    text-transform: uppercase;
-    color: var(--c10);
-}
+/* =========================================================
+   1. ETIQUETA NOS CARTÕES CLAROS
+   ========================================================= */
 
-/* nos cartões claros o amarelo não se lê */
+/* Nos cartões claros o amarelo não se lê. */
 .px-tile .stage-num {
     color: var(--c2);
 }
 
-/* Títulos de secção */
+/* =========================================================
+   2. TÍTULOS DE SECÇÃO
+   ========================================================= */
 
 .section-title {
     display: flex;
@@ -61,13 +59,17 @@
     }
 }
 
-/* História */
+/* =========================================================
+   3. HISTÓRIA
+   ========================================================= */
 
 .screen-icon {
     font-size: 72px;
 }
 
-/* Power-ups */
+/* =========================================================
+   4. POWER-UPS
+   ========================================================= */
 
 .tile-icon {
     font-size: 60px;
@@ -93,7 +95,9 @@
     color: var(--c9);
 }
 
-/* Títulos nos cartões */
+/* =========================================================
+   5. TÍTULOS NOS CARTÕES
+   ========================================================= */
 
 .px-tile h3 {
     font-family: var(--font-pixel);
@@ -108,7 +112,9 @@
     }
 }
 
-/* Equipa */
+/* =========================================================
+   6. EQUIPA
+   ========================================================= */
 
 .avatar-px {
     width: 96px;
@@ -129,26 +135,6 @@
 
 .avatar-lilac {
     background-color: var(--c13);
-}
-
-.badge-leader {
-    display: inline-block;
-
-    background-color: var(--c10);
-    color: var(--c0);
-
-    font-family: var(--font-pixel);
-    font-size: 7px;
-    line-height: 1.4;
-
-    padding: 6px 8px;
-
-    box-shadow:
-        -2px 0 0 0 var(--c0),
-        2px 0 0 0 var(--c0),
-        0 -2px 0 0 var(--c0),
-        0 2px 0 0 var(--c0),
-        2px 2px 0 0 var(--c0);
 }
 
 .team-role {
@@ -175,7 +161,9 @@
     image-rendering: pixelated;
 }
 
-/* Estatísticas */
+/* =========================================================
+   7. ESTATÍSTICAS
+   ========================================================= */
 
 .stat-number {
     font-family: var(--font-pixel);
