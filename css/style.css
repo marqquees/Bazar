@@ -1,5 +1,5 @@
 /* =========================================================
-   STYLE.CSS — ponto de entrada único da folha de estilos
+   STYLE — ponto de entrada único da folha de estilos
    =========================================================
    Propósito:
      Este ficheiro é carregado em todas as sete páginas. Os estilos
@@ -26,8 +26,8 @@
      5. Página Sobre (ecrã, equipa, estatísticas, power-ups)
      6. Página Info (info-box, estado dos artigos, entregas)
      7. Página FAQ (tabs, accordion, helpdesk)
-      8. Área do Cliente (client.html)
-      9. Regras transversais (hero, componentes pixel)
+     8. Área do Cliente (client.html)
+     9. Regras transversais (hero, componentes pixel)
    ========================================================= */
 
 /* 1. Tokens (variáveis CSS) */
@@ -64,13 +64,10 @@
 /* Componente hero: estilos scope ao próprio bloco, sem classes
    de uso único (apenas index.html). */
 .hero h1 {
-    font-family: var(--font-pixel);
     font-size: 18px;
-    line-height: 1.6;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
     color: var(--c0);
-    text-shadow: none; /* tira a sombra do h1 geral */
+    /* tira a sombra do h1 geral */
+    text-shadow: none;
 }
 
 @media (min-width: 768px) {
@@ -115,10 +112,21 @@
     text-transform: uppercase;
 }
 
-.text-pink   { color: var(--c14); }
-.text-blue   { color: var(--c12); }
-.text-green  { color: var(--c11); }
-.text-yellow { color: var(--c10); }
+.text-pink {
+    color: var(--c14);
+}
+
+.text-blue {
+    color: var(--c12);
+}
+
+.text-green {
+    color: var(--c11);
+}
+
+.text-yellow {
+    color: var(--c10);
+}
 
 .px-window {
     background-color: var(--c7);
@@ -148,9 +156,17 @@
     border: 2px solid var(--c0);
 }
 
-.dot-yellow { background-color: var(--c10); }
-.dot-green  { background-color: var(--c11); }
-.dot-red    { background-color: var(--c8); }
+.dot-yellow {
+    background-color: var(--c10);
+}
+
+.dot-green {
+    background-color: var(--c11);
+}
+
+.dot-red {
+    background-color: var(--c8);
+}
 
 .px-screen {
     background-color: var(--c1);
@@ -188,6 +204,7 @@
         -4px 0 0 0 var(--c0),
         -12px 0 0 0 var(--c1);
 }
+
 .offcanvas-px .offcanvas-header {
     background-color: var(--c10);
     border-bottom: 4px solid var(--c0);
@@ -200,4 +217,3 @@
     --bs-btn-active-bg: var(--c3);
     --bs-btn-active-color: var(--c7);
 }
-
