@@ -30,7 +30,11 @@
 ## Current status
 
 - Latest commit on `main`: `6588bb0` (`docs: add project state and register it in OpenCode config`).
-- Branch `refactor/layout-cleanup` contains the layout refactoring (nine commits on top of `main`, latest `4bb9295`). It is not merged into `main` yet and has not been pushed to `origin`.
-- Known open point: the "Líder" badge on `about.html` still uses the single-use `.badge-leader` class, because `.px-badge` is only styled inside `.catalogue` and `.client-page`.
+- Branch `refactor/layout-cleanup` contains the layout refactoring (33 commits on top of `main`, latest `fc259f1`). It is not merged into `main` yet and has not been pushed to `origin`.
+- Shared CSS components (`.px-badge`, `.px-thumb`, `.art-*`, `.price`, `.product-meta`, `.icon-link-px`, `.stage-num`) live once in `css/global.css`, section 8. The customer-area status badges now use the pixel style.
+- Every CSS module has a numbered index whose entries match the section banners in the file. `css/style.css` lists the modules by file name.
+- Known open point: the "Líder" badge on `about.html` still uses the single-use `.badge-leader` class. `global.css` defines it as an alias of `.px-badge`; the HTML change is deferred to the future HTML task.
+- Known limitation: the in-app browser preview blocks the CDN stylesheets and scripts (Bootstrap, Bootstrap Icons, Google Fonts) through its Content Security Policy. Checks of Bootstrap-dependent rules (accordion, button focus, modal overflow) were therefore not valid. Repeat them with the CDNs available.
+- HTML indentation changes in `about.html`, `catalogue.html`, `client.html`, `contact.html`, `faq.html`, `index.html` and `info.html` are not committed yet; they belong to a future HTML task.
 - `main` is the stable branch and `origin` is the only remote.
 - `AGENTS.md` and `docs/state.md` provide repository guidance and state tracking for future sessions.
