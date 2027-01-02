@@ -1,5 +1,5 @@
 /* =========================================================
-   FAQ.CSS — Estilos da página FAQ
+   FAQ — estilos da página FAQ
    =========================================================
    Propósito:
      Estilos da página faq.html: separadores (tabs), accordion
@@ -25,6 +25,7 @@
 /* Tabs */
 
 .nav-px .nav-link {
+    min-width: 180px;
     background-color: var(--c7);
     color: var(--c0);
 
@@ -106,13 +107,7 @@
     color: var(--c8);
 }
 
-.accordion-px .accordion-collapse {
-    background-color: var(--c7);
-}
-
 .accordion-px .accordion-body {
-
-    background-color: var(--c7);
     color: var(--c0);
 
     font-family: var(--font-body);
@@ -125,10 +120,6 @@
 .accordion-px .accordion-button:focus-visible {
     outline: 2px dashed var(--c12);
     outline-offset: -6px;
-}
-
-.nav-px .nav-link {
-    min-width: 180px;
 }
 
 /* Help Desk */
@@ -153,11 +144,7 @@
 }
 
 @media (min-width: 992px) {
-
     .faq-helpdesk {
-        position: sticky;
-        top: 140px;
         width: 100%;
     }
-
 }
