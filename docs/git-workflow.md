@@ -11,7 +11,7 @@ This document records the Git and GitHub conventions adopted for Bazar. It cover
 
 ## 2. Branch Naming
 
-Use `tipo/assunto-curto` in lowercase, without accents, with words separated by hyphens. The available types are `feat`, `fix`, `docs`, `style`, `refactor` and `chore`.
+Use `type/short-subject` in lowercase, without accents, with words separated by hyphens. The available types are `feat`, `fix`, `docs`, `style`, `refactor` and `chore`.
 
 Examples:
 
