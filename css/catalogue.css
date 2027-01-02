@@ -20,13 +20,18 @@
 
    Índice:
      1. Contador do carrinho
-     2. Catálogo (base, formulários, filtros)
+     2. Base, formulários e botões de filtro
      3. Menu dos filtros e checkbox
      4. Slider do preço e títulos
-     5. Carrinho e detalhes do produto
-     6. Cartão do produto e cores de fundo
-     7. Etiquetas, preços e carrinho vazio
-     8. Paginação e carrinho lateral
+     5. Nível completo e carrinho
+     6. Cartão do produto
+     7. Etiquetas, preços e botão do carrinho
+     8. Estado vazio
+     9. Paginação
+   ========================================================= */
+
+/* =========================================================
+   1. CONTADOR DO CARRINHO
    ========================================================= */
 
 /* Contador do carrinho */
@@ -43,6 +48,10 @@
 .px-count:empty {
     display: none;
 }
+
+/* =========================================================
+   2. BASE, FORMULÁRIOS E BOTÕES DE FILTRO
+   ========================================================= */
 
 /* Base do catálogo */
 .catalogue {
@@ -108,6 +117,10 @@
     color: var(--c10);
 }
 
+/* =========================================================
+   3. MENU DOS FILTROS E CHECKBOX
+   ========================================================= */
+
 /* barra de título do menu de filtros */
 .catalogue .px-window-bar {
     background-color: var(--c10);
@@ -135,6 +148,10 @@
     outline: 2px dashed var(--c12);
     outline-offset: 2px;
 }
+
+/* =========================================================
+   4. SLIDER DO PREÇO E TÍTULOS
+   ========================================================= */
 
 /* slider do preço: (-webkit- é para o Chrome/Edge, -moz- é para o Firefox) */
 .catalogue .form-range::-webkit-slider-runnable-track {
@@ -205,6 +222,10 @@
     font-size: 25px;
 }
 
+/* =========================================================
+   5. NÍVEL COMPLETO E CARRINHO
+   ========================================================= */
+
 /* texto do nível completo */
 .catalogue .form-control,
 .catalogue .form-select {
@@ -226,17 +247,6 @@
 }
 
 /* carrinho */
-.catalogue .price {
-    color: var(--c8);
-    font-family: var(--font-pixel);
-    font-size: 13px;
-}
-
-.catalogue .product-meta {
-    color: var(--c5);
-    font-size: 18px;
-}
-
 .catalogue .lc-title {
     font-size: 16px;
 }
@@ -260,7 +270,11 @@
     font-size: 10px;
 }
 
-/* ----- cartão do produto ----- */
+/* =========================================================
+   6. CARTÃO DO PRODUTO
+   ========================================================= */
+
+/* Cartão do produto */
 .catalogue .card-px {
     background-color: var(--c7);
     color: var(--c0);
@@ -288,50 +302,11 @@
     filter: drop-shadow(4px 4px 10px var(--c0));
 }
 
-/* cores de fundo dos cartões e do carrinho */
-.catalogue .art-yellow {
-    background-color: var(--c10);
-    color: var(--c9);
-}
+/* =========================================================
+   7. ETIQUETAS, PREÇOS E BOTÃO DO CARRINHO
+   ========================================================= */
 
-.catalogue .art-pink {
-    background-color: var(--c14);
-    color: var(--c7);
-}
-
-.catalogue .art-green {
-    background-color: var(--c11);
-    color: var(--c3);
-}
-
-.catalogue .art-peach {
-    background-color: var(--c15);
-    color: var(--c8);
-}
-
-.catalogue .art-gray {
-    background-color: var(--c5);
-    color: var(--c7);
-}
-
-/* etiquetas de categoria e novidade */
-.catalogue .px-badge {
-    display: inline-block;
-    background-color: var(--c10);
-    color: var(--c0);
-    font-family: var(--font-pixel);
-    font-size: 7px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    padding: 6px 8px;
-    box-shadow:
-        -2px 0 0 0 var(--c0),
-        2px 0 0 0 var(--c0),
-        0 -2px 0 0 var(--c0),
-        0 2px 0 0 var(--c0),
-        2px 2px 0 0 var(--c0);
-}
-
+/* cores de fundo das etiquetas (a base .px-badge está em global.css) */
 .catalogue .badge-book {
     background-color: var(--c12);
 }
@@ -363,6 +338,10 @@
     color: var(--c0);
 }
 
+/* =========================================================
+   8. ESTADO VAZIO
+   ========================================================= */
+
 /* Nada encontrado */
 .catalogue .catalogue-empty {
     background-color: var(--c0);
@@ -379,6 +358,10 @@
 .catalogue .catalogue-empty .text-mini {
     color: var(--c10);
 }
+
+/* =========================================================
+   9. PAGINAÇÃO
+   ========================================================= */
 
 /* Paginação */
 .catalogue .page-px .page-link {
@@ -408,27 +391,6 @@
 .catalogue .page-px .disabled>.page-link {
     background-color: var(--c6);
     color: var(--c5);
-}
-
-/* Carrinho lateral */
-.catalogue .px-thumb {
-    width: 48px;
-    height: 48px;
-    font-size: 26px;
-    box-shadow: 0 0 0 3px var(--c0);
-    text-shadow: 2px 2px 0 var(--c0);
-}
-
-/* botão do lixo */
-.catalogue .icon-link-px {
-    background: none;
-    border: 0;
-    color: var(--c0);
-    font-size: 19px;
-}
-
-.catalogue .icon-link-px:hover {
-    color: var(--c8);
 }
 
 .catalogue .cart-empty .bi {
