@@ -1,5 +1,5 @@
 /* =========================================================
-   GLOBAL.CSS — Estilos partilhados por todas as páginas
+   GLOBAL — estilos partilhados por todas as páginas
    =========================================================
    Propósito:
      Estilos globais que se aplicam a todas as páginas: barra de
@@ -59,8 +59,11 @@ h1 {
         5px 5px 0 var(--c12),
         8px 8px 0 var(--c0);
 }
+
 @media (min-width: 768px) {
-    h1 { font-size: 28px; }
+    h1 {
+        font-size: 28px;
+    }
 }
 
 /* HUD (barra preta do topo) */
@@ -72,8 +75,14 @@ h1 {
     text-transform: uppercase;
     border-bottom: 4px solid var(--c5);
 }
-.hud-hl   { color: var(--c11); }
-.hud-coin { color: var(--c10); }
+
+.hud-hl {
+    color: var(--c11);
+}
+
+.hud-coin {
+    color: var(--c10);
+}
 
 /* navbar */
 .navbar-px {
@@ -84,15 +93,22 @@ h1 {
         0 8px 0 0 var(--c12),
         0 12px 0 0 var(--c0);
 }
+
 /* logo */
 .navbar-px .navbar-brand img {
-    width: 160px; /* telemóvel com espaço para os 3 botões */
-    height: auto; /* para não deformar */
+    width: 160px;
+    /* telemóvel com espaço para os 3 botões */
+    height: auto;
+    /* para não deformar */
 }
+
 /* acima de 768px (tablet) */
 @media (min-width: 768px) {
-    .navbar-px .navbar-brand img { width: 300px; }
+    .navbar-px .navbar-brand img {
+        width: 300px;
+    }
 }
+
 .navbar-px .nav-link {
     color: var(--c0);
     font-family: var(--font-pixel);
@@ -100,9 +116,18 @@ h1 {
     text-transform: uppercase;
     padding: 13px 12px;
 }
+
 .navbar-px .nav-link:hover,
-.navbar-px .nav-link:focus { background-color: var(--c10); color: var(--c0); }
-.navbar-px .nav-link.active { background-color: var(--c8); color: var(--c7); }
+.navbar-px .nav-link:focus {
+    background-color: var(--c10);
+    color: var(--c0);
+}
+
+.navbar-px .nav-link.active {
+    background-color: var(--c8);
+    color: var(--c7);
+}
+
 .navbar-px .navbar-toggler {
     background-color: var(--c10);
     color: var(--c0);
@@ -113,7 +138,8 @@ h1 {
 /* bordas pixel com contorno preto e sombra em degrau */
 /* as 4 primeiras sombras são o contorno (esquerda, direita, cima, baixo);
    o último é a sombra degrau */
-.btn-px, .btn-px:hover, .btn-px:focus-visible {
+.btn-px,
+.btn-px:focus-visible {
     border: 0;
     border-radius: 0;
     box-shadow:
@@ -123,8 +149,10 @@ h1 {
         0 4px 0 0 var(--c0),
         8px 8px 0 0 var(--c0);
 }
+
 /* menu hambúrguer */
-.navbar-px .navbar-toggler, .navbar-px .navbar-toggler:focus {
+.navbar-px .navbar-toggler,
+.navbar-px .navbar-toggler:focus {
     border: 0;
     border-radius: 0;
     box-shadow:
@@ -134,6 +162,7 @@ h1 {
         0 3px 0 0 var(--c0),
         6px 6px 0 0 var(--c0);
 }
+
 /* botão */
 .btn-px:active {
     box-shadow:
@@ -144,7 +173,9 @@ h1 {
         4px 4px 0 0 var(--c0);
     transform: translate(4px, 4px);
 }
-.btn-px:focus-visible, .navbar-px .navbar-toggler:focus-visible {
+
+.btn-px:focus-visible,
+.navbar-px .navbar-toggler:focus-visible {
     outline: 2px dashed var(--c10);
     outline-offset: 8px;
 }
@@ -165,17 +196,41 @@ h1 {
     text-transform: uppercase;
     transition: none;
 }
-.btn-px.btn-sm { --bs-btn-font-size: 8px; --bs-btn-padding-x: 11px; --bs-btn-padding-y: 10px; }
-.btn-px .bi { font-size: 16px; line-height: 1; vertical-align: -2px; }
-.btn-px.btn-sm .bi { font-size: 14px; }
 
-.btn-px-blue   { --bs-btn-bg: var(--c12); --bs-btn-active-bg: var(--c1); --bs-btn-active-color: var(--c7); }
-.btn-px-yellow { --bs-btn-bg: var(--c10); --bs-btn-hover-bg: var(--c9); --bs-btn-active-bg: var(--c4); --bs-btn-active-color: var(--c7); }
+.btn-px.btn-sm {
+    --bs-btn-font-size: 8px;
+    --bs-btn-padding-x: 11px;
+    --bs-btn-padding-y: 10px;
+}
+
+.btn-px .bi {
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: -2px;
+}
+
+.btn-px.btn-sm .bi {
+    font-size: 14px;
+}
+
+.btn-px-blue {
+    --bs-btn-bg: var(--c12);
+    --bs-btn-active-bg: var(--c1);
+    --bs-btn-active-color: var(--c7);
+}
+
+.btn-px-yellow {
+    --bs-btn-bg: var(--c10);
+    --bs-btn-hover-bg: var(--c9);
+    --bs-btn-active-bg: var(--c4);
+    --bs-btn-active-color: var(--c7);
+}
 
 /* título e subtítulo no topo de cada página (header com a classe stage-title) */
 .stage-title {
     color: var(--c7);
 }
+
 /* subtítulo igual em todas as páginas */
 .stage-title .lead {
     font-family: var(--font-body);
