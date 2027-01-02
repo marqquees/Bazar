@@ -1,5 +1,5 @@
 /* =========================================================
-   TOKENS.CSS — Variáveis globais de cor, tipografia e pixel
+   TOKENS — variáveis globais de cor, tipografia e pixel
    =========================================================
    Propósito:
      Define a paleta PICO-8 (--c0 a --c15), as fontes e a unidade
@@ -18,7 +18,8 @@
    Índice:
      1. Paleta PICO-8 e tipografia
    ========================================================= */
-:root {
+
+   :root {
     --c0: #000000;  /* preto        */
     --c1: #1d2b53;  /* azul-noite   */
     --c2: #7e2553;  /* ameixa       */
